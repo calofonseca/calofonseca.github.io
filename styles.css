@@ -831,20 +831,20 @@ html[data-theme="dark"] .ceramic-media img {
   color: var(--text-soft);
 }
 
-/* SCREEN 4: CHRONOLOGICAL TIMELINE (EXPERIENCE & JOURNEY) */
+/* SCREEN 4: CHRONOLOGICAL TIMELINE (EXPERIENCE) */
 .timeline {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .timeline::before {
   content: "";
   position: absolute;
   left: 140px;
-  top: 16px;
-  bottom: 16px;
+  top: 20px;
+  bottom: 20px;
   width: 2px;
   background: var(--line-strong);
   opacity: 0.65;
@@ -858,16 +858,16 @@ html[data-theme="dark"] .ceramic-media img {
 }
 
 .tl-period {
-  padding-top: 14px;
+  padding-top: 18px;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--brand);
 }
 
 .tl-dot {
-  margin: 18px auto 0;
+  margin: 22px auto 0;
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -879,16 +879,17 @@ html[data-theme="dark"] .ceramic-media img {
 }
 
 .tl-card {
-  padding: 14px 18px;
-  border-radius: 15px;
+  padding: 20px 22px;
+  border-radius: 16px;
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .tl-card:hover {
   border-color: var(--line-strong);
   transform: translateX(2px);
+  box-shadow: var(--shadow);
 }
 
 .tl-head {
@@ -897,28 +898,104 @@ html[data-theme="dark"] .ceramic-media img {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .tl-head h3 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .tl-org {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--brand);
   font-weight: 500;
 }
 
 .tl-card p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.89rem;
   color: var(--text-soft);
-  line-height: 1.48;
+  line-height: 1.54;
+}
+
+/* SCREEN 5: EDUCATION */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.edu-card {
+  padding: 24px 24px 22px;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.edu-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--brand);
+}
+
+.edu-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--brand-strong);
+  font-size: 0.71rem;
+  font-weight: 500;
+}
+
+html[data-theme="dark"] .edu-status {
+  color: var(--brand);
+}
+
+.edu-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.edu-inst {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--brand);
+}
+
+.edu-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.54;
 }
 
 /* SCREEN 5: RESEARCH TABLE + STACK + FOOTER */
@@ -998,7 +1075,7 @@ html[data-theme="dark"] .ceramic-media img {
 .footer {
   margin-top: 24px;
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--bg-alt);
   padding: 18px 0 24px;
 }
 
@@ -1052,7 +1129,8 @@ html[data-theme="dark"] .ceramic-media img {
   }
 
   .ceramic-grid,
-  .work-grid {
+  .work-grid,
+  .edu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1082,7 +1160,8 @@ html[data-theme="dark"] .ceramic-media img {
   }
 
   .ceramic-grid,
-  .work-grid {
+  .work-grid,
+  .edu-grid {
     grid-template-columns: 1fr;
   }
 
