@@ -1160,6 +1160,23 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
 }
 
 /* Responsive */
+@media (max-width: 1180px) {
+  .chat-float {
+    right: 16px;
+    bottom: 14px;
+  }
+
+  .chat-mascot {
+    display: none;
+  }
+
+  .chat-bubble {
+    margin-bottom: 0;
+    border-radius: 999px;
+    padding: 7px 13px;
+  }
+}
+
 @media (max-width: 1120px) {
   .page-dots { display: none; }
 }
@@ -1257,12 +1274,7 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
   .chat-bubble {
     padding: 6px 11px;
     font-size: 0.76rem;
-    margin-bottom: 10px;
-  }
-
-  .chat-mascot {
-    width: 48px;
-    height: 54px;
+    margin-bottom: 0;
   }
 }
 
