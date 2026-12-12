@@ -58,7 +58,11 @@ body {
   font-size: 15.5px;
   line-height: 1.58;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
+  transition: background-color 0.35s var(--ease);
+}
+
+h1, h2, h3 {
+  color: var(--text);
 }
 
 a {
@@ -442,6 +446,14 @@ html[data-theme="dark"] .hello-eyebrow {
   color: var(--brand);
   margin-inline: 5px;
   font-weight: 400;
+}
+
+.hl-item {
+  white-space: nowrap;
+}
+
+.mobile-swipe-hint {
+  display: none;
 }
 
 .hero-intro {
@@ -1182,6 +1194,19 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
 }
 
 @media (max-width: 960px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+  .snap-section {
+    min-height: auto;
+    scroll-snap-align: none;
+  }
+
+  .hero-landing {
+    min-height: 100svh;
+  }
+
   .ceramic-grid,
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1194,78 +1219,427 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
 }
 
 @media (max-width: 680px) {
-  html {
-    scroll-snap-type: y proximity;
+  :root {
+    --header-h: 58px;
+  }
+
+  .container,
+  .section-frame {
+    width: calc(100% - 28px);
+  }
+
+  .topbar-inner {
+    min-height: 58px;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 0.92rem;
+    gap: 8px;
   }
 
   .nav-pill { display: none; }
 
+  .theme-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .topbar .btn-primary {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+  }
+
+  .section-ceramic,
+  .section-ceramic-alt {
+    padding: 46px 0 42px;
+  }
+
+  #research {
+    padding-bottom: 76px;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-head h2,
+  .about-top h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  /* Mobile Hero: compact header block so Porto bridge breathes clearly */
   .hero-landing {
-    padding-top: calc(var(--header-h) + 2.5vh);
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: 84px;
   }
 
   .hero-photo {
-    background-position: 52% 68%;
+    background-position: 52% 66%;
   }
 
-  .ceramic-grid,
-  .work-grid {
-    grid-template-columns: 1fr;
+  .hello-header {
+    gap: 12px;
+    margin-bottom: 10px;
   }
 
-  .ceramic-tile {
-    flex-direction: row;
-    align-items: center;
-    padding: 15px;
+  .hello-avatar {
+    width: 56px;
+    height: 56px;
+    border-width: 2.5px;
   }
 
-  .ceramic-media {
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
+  .wave-badge {
+    width: 21px;
+    height: 21px;
+    font-size: 0.72rem;
+    right: -2px;
+    bottom: -2px;
   }
 
-  .ceramic-media img {
-    width: 58px;
-    height: 58px;
+  .hello-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
 
-  .timeline::before {
-    left: 6px;
+  .hero-title {
+    font-size: clamp(1.52rem, 6.6vw, 1.92rem);
+    margin-top: 2px;
   }
 
-  .tl-item {
-    grid-template-columns: 16px minmax(0, 1fr);
+  .hero-headline {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .hero-headline .sep {
+    margin-inline: 4px;
+  }
+
+  .hero-intro {
+    font-size: 0.86rem;
+    line-height: 1.48;
+    margin-bottom: 14px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .btn-primary {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .social-icons {
+    gap: 6px;
+  }
+
+  .social-icon-btn {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+  }
+
+  .scroll-hint {
+    bottom: 20px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  /* Mobile About: clean prose + crisp 2x3 ceramic bento grid */
+  .about-top {
+    margin-bottom: 14px;
+  }
+
+  .about-bio {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .ceramic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
+  .ceramic-tile {
+    padding: 12px 12px 11px;
+    border-radius: 15px;
+    gap: 6px;
+  }
+
+  .ceramic-media {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .ceramic-media img {
+    width: 44px;
+    height: 44px;
+  }
+
+  html[data-theme="dark"] .ceramic-media img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ceramic-copy > strong {
+    font-size: 0.96rem;
+    letter-spacing: -0.025em;
+  }
+
+  .ceramic-copy h3 {
+    font-size: 0.77rem;
+    margin: 2px 0 0;
+  }
+
+  .ceramic-copy p {
+    display: none;
+  }
+
+  /* Mobile Selected Work: horizontal swipeable filters + swipeable card carousel */
+  .section-head-row {
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-swipe-hint {
+    display: block;
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--brand);
+    letter-spacing: 0.02em;
+  }
+
+  .work-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 2px 14px 8px 0;
+    margin-right: -14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .work-grid::-webkit-scrollbar { display: none; }
+
+  .work-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 15px 16px;
+    gap: 9px;
+  }
+
+  .work-card-head {
+    gap: 11px;
+  }
+
+  .work-media {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .work-media img {
+    width: 44px;
+    height: 44px;
+  }
+
+  html[data-theme="dark"] .work-media img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .work-card h3 {
+    font-size: 0.98rem;
+  }
+
+  .work-role {
+    font-size: 0.72rem;
+  }
+
+  .work-card p {
+    font-size: 0.82rem;
+    line-height: 1.46;
+  }
+
+  .work-tags span {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .work-links {
+    font-size: 0.8rem;
+    padding-top: 7px;
+  }
+
+  /* Mobile Experience: full-width clean cards (no narrow left gutter) */
+  .timeline {
+    gap: 12px;
+  }
+
+  .timeline::before,
+  .tl-dot {
+    display: none;
+  }
+
+  .tl-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .tl-period {
-    grid-column: 2;
     text-align: left;
     padding-top: 0;
-    margin-bottom: -6px;
+    font-size: 0.73rem;
   }
 
-  .tl-dot {
-    grid-row: 1 / span 2;
-    margin: 4px 0 0 2px;
+  .tl-card {
+    padding: 15px 16px;
+    border-radius: 14px;
   }
 
+  .tl-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+
+  .tl-head h3 {
+    font-size: 0.95rem;
+    line-height: 1.28;
+  }
+
+  .tl-org {
+    font-size: 0.76rem;
+  }
+
+  .tl-card p {
+    font-size: 0.83rem;
+    line-height: 1.48;
+  }
+
+  /* Mobile Education: airy compact editorial rows */
   .edu-row {
     grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 16px 0;
+    gap: 3px;
+    padding: 14px 0;
   }
 
   .edu-row-year {
     padding-top: 0;
+    font-size: 0.72rem;
+  }
+
+  .edu-row-head {
+    gap: 8px;
+  }
+
+  .edu-row-head h3 {
+    font-size: 0.96rem;
+  }
+
+  .edu-inst {
+    font-size: 0.79rem;
+    margin: 2px 0 4px;
+  }
+
+  .edu-desc {
+    font-size: 0.83rem;
+    line-height: 1.48;
+  }
+
+  .edu-footnotes {
+    margin-top: 16px;
+    gap: 14px;
+  }
+
+  .edu-footnote-line {
+    font-size: 0.8rem;
+    line-height: 1.44;
+  }
+
+  /* Mobile Research: compact publication rows (year + link on single meta row) */
+  .pub-shell-bar {
+    padding: 9px 14px;
+    font-size: 0.69rem;
+  }
+
+  .pub-scroll-hint {
+    display: none;
+  }
+
+  .pub-scroll {
+    max-height: 410px;
   }
 
   .pub-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 3px 12px;
+    padding: 11px 14px;
+    align-items: baseline;
   }
 
+  .pub-year {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.73rem;
+  }
+
+  .row-link {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.75rem;
+  }
+
+  .pub-info {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pub-info h3 {
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+
+  .pub-info p {
+    font-size: 0.75rem;
+  }
+
+  /* Compact Chat pill on mobile */
   .chat-float {
     right: 12px;
     bottom: 12px;
@@ -1273,8 +1647,12 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
 
   .chat-bubble {
     padding: 6px 11px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     margin-bottom: 0;
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
 

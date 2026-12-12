@@ -53,10 +53,10 @@
   onScroll();
 
   /* -------------------------------------------------------------
-     3. Calm scroll reveals
+     3. Calm scroll reveals (instant on narrow mobile so tall sections never stall)
   ------------------------------------------------------------- */
   const reveals = document.querySelectorAll(".reveal");
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || window.innerWidth <= 680) {
     reveals.forEach((el) => el.classList.add("is-visible"));
   } else {
     const obs = new IntersectionObserver(
@@ -68,15 +68,16 @@
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -8px 0px" }
     );
     reveals.forEach((el) => obs.observe(el));
   }
 
   /* -------------------------------------------------------------
-     4. Project Category Filters
+     4. Project Category Filters (reset carousel scroll on mobile)
   ------------------------------------------------------------- */
   const filterChips = [...document.querySelectorAll(".filter-chip")];
+  const workGrid = document.querySelector(".work-grid");
   const workCards = [...document.querySelectorAll(".work-grid .work-card")];
 
   filterChips.forEach((btn) => {
@@ -89,6 +90,7 @@
         card.classList.toggle("is-hidden", !visible);
         if (visible) card.classList.add("is-visible");
       });
+      if (workGrid) workGrid.scrollTo({ left: 0, behavior: "smooth" });
     });
   });
 })();
