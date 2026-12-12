@@ -361,13 +361,15 @@ button, input {
 }
 
 .terminal-body {
-  padding: 16px 18px 12px;
-  min-height: 218px;
-  max-height: 258px;
+  padding: 16px 18px 14px;
+  min-height: 256px;
+  max-height: 300px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.65;
+  font-size: 0.78rem;
+  line-height: 1.58;
 }
 
 .term-line {
