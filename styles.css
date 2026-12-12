@@ -303,8 +303,9 @@ html[data-theme="dark"] .hero-photo-night { opacity: 1; }
     180deg,
     rgba(244, 241, 235, 0.78) 0%,
     rgba(244, 241, 235, 0.5) 35%,
-    rgba(244, 241, 235, 0.06) 58%,
-    transparent 78%
+    rgba(244, 241, 235, 0.06) 56%,
+    transparent 76%,
+    rgba(18, 24, 21, 0.44) 100%
   );
   transition: background 0.7s var(--ease);
 }
@@ -314,8 +315,9 @@ html[data-theme="dark"] .hero-scrim {
     180deg,
     rgba(19, 27, 24, 0.74) 0%,
     rgba(19, 27, 24, 0.42) 37%,
-    rgba(19, 27, 24, 0.05) 60%,
-    transparent 78%
+    rgba(19, 27, 24, 0.05) 58%,
+    transparent 76%,
+    rgba(12, 17, 15, 0.56) 100%
   );
 }
 
@@ -462,34 +464,72 @@ html[data-theme="dark"] .social-icon-btn:hover {
   color: var(--brand);
 }
 
+/* Minimalist bridge callout pin pointing toward Dom Luis I Bridge */
 .location-pin {
   position: absolute;
-  bottom: 26px;
-  right: 28px;
+  bottom: 53%;
+  right: clamp(24px, 5vw, 60px);
   z-index: 2;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: var(--hero-btn-bg);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text);
+  gap: 5px;
+  pointer-events: none;
 }
 
-.location-pin svg {
+.location-pin-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  text-shadow: 0 1px 10px rgba(244, 241, 235, 0.9);
+}
+
+html[data-theme="dark"] .location-pin-label {
+  color: #f1eee5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
+
+.location-pin-label svg {
   color: var(--brand-strong);
   flex-shrink: 0;
 }
 
-html[data-theme="dark"] .location-pin svg {
+html[data-theme="dark"] .location-pin-label svg {
   color: var(--brand);
 }
 
+.location-pin-stem {
+  width: 1.5px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--brand-strong), transparent);
+  position: relative;
+}
+
+html[data-theme="dark"] .location-pin-stem {
+  background: linear-gradient(180deg, var(--brand), transparent);
+}
+
+.location-pin-stem::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-strong);
+}
+
+html[data-theme="dark"] .location-pin-stem::after {
+  background: var(--brand);
+}
+
+/* Boxless clean bottom scroll cue with bouncing arrow below */
 .scroll-hint {
   position: absolute;
   bottom: 20px;
@@ -499,37 +539,32 @@ html[data-theme="dark"] .location-pin svg {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 9px 18px 7px;
-  border-radius: 18px;
-  background: var(--hero-btn-bg);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.82rem;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  font-size: 0.86rem;
   font-weight: 500;
-  color: var(--text);
+  letter-spacing: 0.01em;
+  color: #fcfaf6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
   text-align: center;
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: opacity 0.2s var(--ease);
 }
 
 .scroll-hint:hover {
-  border-color: var(--line-strong);
-  transform: translateX(-50%) translateY(2px);
+  opacity: 0.85;
 }
 
 .scroll-arrow {
-  color: var(--brand-strong);
-  animation: gentleBounce 1.8s ease-in-out infinite;
-}
-
-html[data-theme="dark"] .scroll-arrow {
-  color: var(--brand);
+  color: #fcfaf6;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  animation: gentleBounce 1.7s ease-in-out infinite;
 }
 
 @keyframes gentleBounce {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+  50% { transform: translateY(6px); }
 }
 
 /* Section Headers (clean, human — no numeric prefixes) */
@@ -1038,10 +1073,12 @@ html[data-theme="dark"] .ceramic-media img {
   }
 
   .location-pin {
-    bottom: 84px;
+    bottom: 48%;
     right: 16px;
-    font-size: 0.74rem;
-    padding: 6px 11px;
+  }
+
+  .location-pin-label {
+    font-size: 0.72rem;
   }
 
   .ceramic-grid,
