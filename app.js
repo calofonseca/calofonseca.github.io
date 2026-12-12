@@ -81,7 +81,8 @@
       "Tiago Fonseca (Porto, Portugal · UTC+0 · EU citizen)",
       "AI systems engineer, RL researcher and technical lead.",
       "PhD in Informatics Engineering at FEUP (final stage, thesis under review).",
-      "Led up to 7 researchers and engineers at SoftCPS (ISEP / INESC TEC)."
+      "Led up to 7 researchers and engineers at SoftCPS (ISEP / INESC TEC).",
+      "Supervised 25 BSc/MSc theses and taught 325 students at ISEP."
     ],
     work: [
       "batuta       -> async FastAPI + PostgreSQL + MCP job orchestrator (K8s, Blackwell, SLURM)",
