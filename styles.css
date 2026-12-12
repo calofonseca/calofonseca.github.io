@@ -495,11 +495,11 @@ html[data-theme="dark"] .social-icon-btn:hover {
   color: var(--brand);
 }
 
-/* Minimalist bridge callout pin pointing toward Dom Luis I Bridge */
+/* Ceramic 3D bouncing location pin resting above the Dom Luis I Bridge */
 .location-pin {
   position: absolute;
-  bottom: 53%;
-  right: clamp(24px, 5vw, 60px);
+  bottom: 53.5%;
+  right: clamp(24px, 5vw, 64px);
   z-index: 2;
   display: inline-flex;
   flex-direction: column;
@@ -508,56 +508,60 @@ html[data-theme="dark"] .social-icon-btn:hover {
   pointer-events: none;
 }
 
-.location-pin-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
+.location-tag {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--hero-btn-bg);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
   color: var(--text);
-  text-shadow: 0 1px 10px rgba(244, 241, 235, 0.9);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
 }
 
-html[data-theme="dark"] .location-pin-label {
-  color: #f1eee5;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+.pin-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.location-pin-label svg {
-  color: var(--brand-strong);
-  flex-shrink: 0;
+.pin-img {
+  width: 44px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  transform-origin: 50% 95%;
+  animation: pinHop 2.1s cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
 
-html[data-theme="dark"] .location-pin-label svg {
-  color: var(--brand);
-}
-
-.location-pin-stem {
-  width: 1.5px;
-  height: 18px;
-  background: linear-gradient(180deg, var(--brand-strong), transparent);
-  position: relative;
-}
-
-html[data-theme="dark"] .location-pin-stem {
-  background: linear-gradient(180deg, var(--brand), transparent);
-}
-
-.location-pin-stem::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
+.pin-shadow {
+  width: 22px;
+  height: 5px;
+  margin-top: -2px;
   border-radius: 50%;
-  background: var(--brand-strong);
+  background: rgba(20, 27, 23, 0.36);
+  filter: blur(1.5px);
+  animation: pinShadow 2.1s cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
 
-html[data-theme="dark"] .location-pin-stem::after {
-  background: var(--brand);
+html[data-theme="dark"] .pin-shadow {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+@keyframes pinHop {
+  0%, 100% { transform: translateY(0) scaleY(0.95) scaleX(1.04); }
+  12% { transform: translateY(-2px) scaleY(1.03) scaleX(0.98); }
+  46% { transform: translateY(-11px) scaleY(1) scaleX(1); }
+  84% { transform: translateY(0) scaleY(0.94) scaleX(1.05); }
+}
+
+@keyframes pinShadow {
+  0%, 100% { transform: scale(1.05); opacity: 0.52; }
+  46% { transform: scale(0.62); opacity: 0.24; }
+  84% { transform: scale(1.08); opacity: 0.55; }
 }
 
 /* Boxless clean bottom scroll cue with bouncing arrow below */
@@ -1182,12 +1186,17 @@ html[data-theme="dark"] .edu-status {
   }
 
   .location-pin {
-    bottom: 48%;
-    right: 16px;
+    bottom: 47%;
+    right: 14px;
   }
 
-  .location-pin-label {
-    font-size: 0.72rem;
+  .location-tag {
+    font-size: 0.69rem;
+    padding: 3px 9px;
+  }
+
+  .pin-img {
+    width: 36px;
   }
 
   .ceramic-grid,
@@ -1243,6 +1252,6 @@ html[data-theme="dark"] .edu-status {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; scroll-snap-type: none; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .wave-badge, .scroll-arrow { animation: none !important; }
+  .wave-badge, .scroll-arrow, .pin-img, .pin-shadow { animation: none !important; }
   .hero-photo { transition: none !important; }
 }
