@@ -462,17 +462,46 @@ html[data-theme="dark"] .social-icon-btn:hover {
   color: var(--brand);
 }
 
+.location-pin {
+  position: absolute;
+  bottom: 26px;
+  right: 28px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--hero-btn-bg);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.location-pin svg {
+  color: var(--brand-strong);
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .location-pin svg {
+  color: var(--brand);
+}
+
 .scroll-hint {
   position: absolute;
-  bottom: 22px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  gap: 4px;
+  padding: 9px 18px 7px;
+  border-radius: 18px;
   background: var(--hero-btn-bg);
   border: 1px solid var(--line);
   backdrop-filter: blur(12px);
@@ -480,12 +509,27 @@ html[data-theme="dark"] .social-icon-btn:hover {
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--text);
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+  text-align: center;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .scroll-hint:hover {
-  transform: translateX(-50%) translateY(2px);
   border-color: var(--line-strong);
+  transform: translateX(-50%) translateY(2px);
+}
+
+.scroll-arrow {
+  color: var(--brand-strong);
+  animation: gentleBounce 1.8s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .scroll-arrow {
+  color: var(--brand);
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 /* Section Headers (clean, human — no numeric prefixes) */
@@ -993,6 +1037,13 @@ html[data-theme="dark"] .ceramic-media img {
     background-position: 52% 68%;
   }
 
+  .location-pin {
+    bottom: 84px;
+    right: 16px;
+    font-size: 0.74rem;
+    padding: 6px 11px;
+  }
+
   .ceramic-grid,
   .work-grid {
     grid-template-columns: 1fr;
@@ -1045,6 +1096,6 @@ html[data-theme="dark"] .ceramic-media img {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; scroll-snap-type: none; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .wave-badge { animation: none !important; }
+  .wave-badge, .scroll-arrow { animation: none !important; }
   .hero-photo { transition: none !important; }
 }
