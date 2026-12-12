@@ -3,7 +3,7 @@
   const htmlEl = document.documentElement;
 
   /* -------------------------------------------------------------
-     1. Light / Dark theme pill (energAIze Ceramic style)
+     1. Light / Dark theme pill (triggers Day <-> Night Porto Bridge)
   ------------------------------------------------------------- */
   const themeButtons = [...document.querySelectorAll("[data-theme-set]")];
 
@@ -24,27 +24,30 @@
   });
 
   /* -------------------------------------------------------------
-     2. Sticky topbar border & active section highlight
+     2. Floating topbar transition, active nav & right-side page dots
   ------------------------------------------------------------- */
   const topbar = document.getElementById("topbar");
-  const navLinks = [...document.querySelectorAll(".nav-pill a")];
-  const sections = navLinks
-    .map((a) => document.querySelector(a.getAttribute("href")))
-    .filter(Boolean);
+  const navLinks = [...document.querySelectorAll(".nav-pill a[data-nav]")];
+  const pageDots = [...document.querySelectorAll(".page-dot[data-dot]")];
+  const snapSections = [...document.querySelectorAll(".snap-section[id]")];
 
   function onScroll() {
-    topbar?.classList.toggle("is-scrolled", window.scrollY > 10);
-    const marker = window.scrollY + 180;
-    let activeId = "";
-    sections.forEach((sec) => {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.25);
+    const marker = window.scrollY + window.innerHeight * 0.42;
+    let activeId = "hello";
+    for (const sec of snapSections) {
       if (marker >= sec.offsetTop) activeId = sec.id;
-    });
+    }
     navLinks.forEach((a) => {
-      a.classList.toggle("is-active", a.getAttribute("href") === `#${activeId}`);
+      a.classList.toggle("is-active", a.dataset.nav === activeId);
+    });
+    pageDots.forEach((dot) => {
+      dot.classList.toggle("is-active", dot.dataset.dot === activeId);
     });
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
 
   /* -------------------------------------------------------------
@@ -69,7 +72,7 @@
   }
 
   /* -------------------------------------------------------------
-     4. Interactive Command Line
+     4. Horizontal Interactive Command Line
   ------------------------------------------------------------- */
   const outputEl = document.getElementById("terminalOutput");
   const formEl = document.getElementById("terminalForm");
@@ -130,7 +133,7 @@
 
     if (cmd === "clear") {
       outputEl.innerHTML = "";
-      appendLine("Type a command or click a shortcut below (try whoami or help).", "term-muted");
+      appendLine("Type a command or click a shortcut above (try whoami or help).", "term-muted");
       cmdChips.forEach((c) => c.classList.remove("is-active"));
       return;
     }
@@ -173,7 +176,7 @@
       if (i >= lines.length) return;
       appendLine(lines[i], "term-out");
       i += 1;
-      typingTimer = window.setTimeout(step, 55);
+      typingTimer = window.setTimeout(step, 50);
     }
     step();
   }
@@ -199,7 +202,7 @@
      5. Project Category Filters
   ------------------------------------------------------------- */
   const filterChips = [...document.querySelectorAll(".filter-chip")];
-  const workCards = [...document.querySelectorAll(".work-list .work-row")];
+  const workCards = [...document.querySelectorAll(".work-grid .work-card")];
 
   filterChips.forEach((btn) => {
     btn.addEventListener("click", () => {
