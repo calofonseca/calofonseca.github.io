@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiago Fonseca | AI Systems, RL &amp; Software Engineering</title>
-  <meta name="description" content="Tiago Fonseca is an AI systems engineer, reinforcement learning researcher and technical lead in Porto, Portugal. Lead maintainer of LF Energy CityLearn and creator of Batuta." />
-  <meta property="og:title" content="Tiago Fonseca | AI Systems, RL &amp; Software Engineering" />
-  <meta property="og:description" content="Reinforcement learning, mathematical optimisation, distributed ML platforms and production software." />
+  <title>Tiago Fonseca | AI Tech Lead, ML Systems &amp; Multi-Agent RL</title>
+  <meta name="description" content="Tiago Fonseca is an AI Tech Lead, ML Systems and MLOps engineer, Multi-Agent RL researcher and Lead Maintainer of LF Energy CityLearn, based in Porto, Portugal." />
+  <meta property="og:title" content="Tiago Fonseca | AI Tech Lead, ML Systems &amp; Multi-Agent RL" />
+  <meta property="og:description" content="AI Tech Lead | ML Systems &amp; MLOps | Multi-Agent RL | CityLearn Lead Maintainer." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://calofonseca.github.io/" />
   <meta property="og:image" content="https://calofonseca.github.io/assets/porto-day.jpg" />
@@ -24,7 +24,7 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261212f" />
+  <link rel="stylesheet" href="./styles.css?v=20261212g" />
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -43,10 +43,15 @@
       </nav>
 
       <div class="topbar-right">
-        <div class="theme-pill" role="group" aria-label="Theme">
-          <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="true">Light</button>
-          <button type="button" class="theme-opt" data-theme-set="dark" aria-pressed="false">Dark</button>
-        </div>
+        <button type="button" class="theme-icon-btn" id="themeToggle" aria-label="Switch colour theme" title="Switch Light / Dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
         <a href="./CV_Tiago_Fonseca.pdf" target="_blank" rel="noopener" class="btn btn-primary">CV (PDF)</a>
       </div>
     </div>
@@ -61,7 +66,7 @@
   </nav>
 
   <main>
-    <!-- SCREEN 1: FULL-BLEED PORTO BRIDGE LANDING (DAY <-> NIGHT) -->
+    <!-- SCREEN 1: FULL-BLEED REAL PORTO BRIDGE LANDING (DAY <-> NIGHT) -->
     <section class="snap-section hero-landing" id="hello">
       <div class="hero-backdrop" aria-hidden="true">
         <div class="hero-photo hero-photo-day"></div>
@@ -73,131 +78,120 @@
         <div class="hero-content reveal">
           <div class="hello-header">
             <div class="hello-avatar-wrap">
-              <img src="./assets/tiago-fonseca.jpg" alt="Tiago Fonseca" class="hello-avatar" width="82" height="82" />
+              <img src="./assets/tiago-fonseca.jpg" alt="Tiago Fonseca" class="hello-avatar" width="76" height="76" />
               <span class="wave-badge" aria-hidden="true">👋</span>
             </div>
-            <p class="hello-eyebrow">Porto, Portugal · UTC+0 · EU Citizen</p>
+            <div>
+              <p class="hello-eyebrow">Porto, Portugal · UTC+0 · EU Citizen</p>
+              <h1 class="hero-title">Hello, I am Tiago<span class="title-dot">.</span></h1>
+            </div>
           </div>
 
-          <h1 class="hero-title">Hello, I am Tiago<span class="title-dot">.</span></h1>
-
-          <p class="hero-lead">
-            AI systems engineer, reinforcement learning researcher and technical lead building applied RL algorithms, mathematical optimisation baselines, distributed ML platforms and production software.
+          <p class="hero-headline">
+            AI Tech Lead <span class="sep">|</span> ML Systems &amp; MLOps <span class="sep">|</span> Multi-Agent RL <span class="sep">|</span> CityLearn Lead Maintainer
           </p>
 
           <div class="hero-actions">
             <a href="./CV_Tiago_Fonseca.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV (PDF)</a>
-            <a href="https://github.com/calofonseca" target="_blank" rel="noopener" class="btn btn-glass">GitHub</a>
-            <a href="https://www.linkedin.com/in/tiago-calof/" target="_blank" rel="noopener" class="btn btn-glass">LinkedIn</a>
-            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="btn btn-glass">Scholar</a>
+
+            <div class="social-icons" aria-label="External profiles">
+              <a href="https://github.com/calofonseca" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/tiago-calof/" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              </a>
+              <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="social-icon-btn" aria-label="Google Scholar" title="Google Scholar">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 13.72L5 12.9v4.35c0 1.66 3.13 3 7 3s7-1.34 7-3V12.9l-7 3.82Z"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <a href="#overview" class="scroll-hint" aria-label="Scroll to overview">
         <span>Scroll</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M19 12l-7 7-7-7"/>
         </svg>
       </a>
     </section>
 
-    <!-- SCREEN 2: OVERVIEW (KPIs WITH MINI ICONS + HORIZONTAL COMMAND LINE) -->
+    <!-- SCREEN 2: OVERVIEW WITH CERAMIC 3D MINIATURE ICONS -->
     <section class="snap-section section-ceramic" id="overview">
       <div class="container section-frame">
         <div class="section-head reveal">
           <p class="eyebrow">01 · Overview</p>
           <h2>Research depth, built for production.</h2>
-          <p class="section-sub">Nearly six years taking reinforcement learning, mathematical optimisation and distributed ML platforms from early prototypes to live operation, currently finishing my PhD in Informatics Engineering at FEUP.</p>
+          <p class="section-sub">Nearly six years taking reinforcement learning, mathematical optimisation baselines and distributed ML platforms from early prototypes to live operation, currently finishing my PhD in Informatics Engineering at FEUP.</p>
         </div>
 
-        <div class="kpi-grid reveal" data-delay="70" aria-label="Key highlights">
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-            </span>
-            <div>
+        <div class="ceramic-grid reveal" data-delay="70" aria-label="Key highlights">
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-systems.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
               <strong>~6 years</strong>
-              <span>Applied AI, RL &amp; ML systems</span>
+              <h3>Applied AI &amp; ML Systems</h3>
+              <p>From causal benchmarks and optimisation baselines to Dockerised production services.</p>
             </div>
           </article>
 
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <div>
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-team.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
               <strong>Up to 7 people</strong>
-              <span>Researchers &amp; engineers led</span>
+              <h3>Technical Leadership</h3>
+              <p>Led researchers and developers, interviewed 35+ candidates and introduced CI/CD and Linear.</p>
             </div>
           </article>
 
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </span>
-            <div>
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-theses.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
               <strong>25 theses</strong>
-              <span>BSc &amp; MSc supervised</span>
+              <h3>BSc &amp; MSc Supervised</h3>
+              <p>Proposed, supervised and technically guided final projects across RL and forecasting.</p>
             </div>
           </article>
 
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </span>
-            <div>
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-teaching.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
               <strong>325 students</strong>
-              <span>Taught across 13 classes (ISEP)</span>
+              <h3>University Lecturing</h3>
+              <p>Invited Assistant Professor at ISEP across 13 classes in Systems Architecture and Multi-Agent RL.</p>
             </div>
           </article>
 
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
-            <div>
-              <strong>666★ · 20k+</strong>
-              <span>CityLearn stars &amp; 6m PyPI</span>
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-opensource.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
+              <strong>666★ · 20k+ PyPI</strong>
+              <h3>LF Energy CityLearn</h3>
+              <p>Lead maintainer across 710+ commits, 21+ v3 releases and 1,654 automated pytest checks.</p>
             </div>
           </article>
 
-          <article class="kpi-tile">
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
-            </span>
-            <div>
-              <strong>19 papers</strong>
-              <span>287 citations · PhD FEUP</span>
+          <article class="ceramic-tile">
+            <div class="ceramic-media">
+              <img src="./assets/kpi-papers.webp" alt="" width="76" height="76" loading="lazy" />
+            </div>
+            <div class="ceramic-copy">
+              <strong>19 papers · 287</strong>
+              <h3>Peer-Reviewed Research</h3>
+              <p>PhD at FEUP (final stage, thesis under review) with an FCT fellowship ranked 4th nationally.</p>
             </div>
           </article>
-        </div>
-
-        <div class="terminal-wide reveal" data-delay="130" aria-label="Interactive command line profile">
-          <div class="terminal-bar">
-            <div class="terminal-bar-left">
-              <div class="terminal-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="terminal-title">tiago@porto ~</span>
-            </div>
-
-            <div class="terminal-chips" aria-label="Quick commands">
-              <button type="button" class="cmd-chip is-active" data-cmd="whoami">whoami</button>
-              <button type="button" class="cmd-chip" data-cmd="work">work</button>
-              <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
-              <button type="button" class="cmd-chip" data-cmd="papers">papers</button>
-              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
-            </div>
-          </div>
-
-          <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
-
-          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
-            <label for="terminalInput" class="sr-only">Run a command</label>
-            <span class="prompt-glyph" aria-hidden="true">$</span>
-            <input id="terminalInput" type="text" placeholder="type help, whoami, work, stack, papers, cv, theme..." spellcheck="false" />
-          </form>
         </div>
       </div>
     </section>
@@ -222,9 +216,7 @@
         <div class="work-grid">
           <article class="work-card reveal" data-tags="mlops product">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><line x1="8" y1="7" x2="8.01" y2="7"/><line x1="8" y1="17" x2="8.01" y2="17"/></svg>
-              </span>
+              <span class="work-badge">Compute &amp; MLOps</span>
               <span class="work-role">Creator</span>
             </div>
             <h3>Batuta</h3>
@@ -240,10 +232,8 @@
 
           <article class="work-card reveal" data-tags="rl product">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
-              </span>
-              <span class="work-role">Lead Maintainer · LF Energy</span>
+              <span class="work-badge">LF Energy · Open Source</span>
+              <span class="work-role">Lead Maintainer</span>
             </div>
             <h3>CityLearn</h3>
             <p>Open-source Python Gymnasium RL benchmark with EVLearn, PyArrow/Parquet loaders, strict non-leakage causality and 1,654 automated pytest checks.</p>
@@ -258,9 +248,7 @@
 
           <article class="work-card reveal" data-tags="rl">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </span>
+              <span class="work-badge">PyTorch · MILP · ONNX</span>
               <span class="work-role">Lead Author</span>
             </div>
             <h3>Algorithms</h3>
@@ -275,10 +263,8 @@
 
           <article class="work-card reveal" data-tags="product">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              </span>
-              <span class="work-role">Lead Author · Apache-2.0</span>
+              <span class="work-badge">Apache-2.0 · Web UI</span>
+              <span class="work-role">Lead Author</span>
             </div>
             <h3>energAIze UI</h3>
             <p>React 18 and TypeScript operations console built for real-world deployment monitoring, forecasting pipelines, KPI inspection and training workspaces.</p>
@@ -292,9 +278,7 @@
 
           <article class="work-card reveal" data-tags="rl mlops product">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
+              <span class="work-badge">ML Serving &amp; Safety</span>
               <span class="work-role">Technical Lead</span>
             </div>
             <h3>Inference &amp; Fail-Safe</h3>
@@ -310,10 +294,8 @@
 
           <article class="work-card work-card-private reveal" data-tags="mlops product">
             <div class="work-card-top">
-              <span class="work-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
-              <span class="work-role">35+ Private Repos</span>
+              <span class="work-badge">35+ Private Repos</span>
+              <span class="work-role">Technical Lead</span>
             </div>
             <h3>Production Platform</h3>
             <p>Six Dockerised FastAPI/PostgreSQL microservices, four RabbitMQ brokers and 27 collectors running OPEVA (-12.8% cost) and 37-home DEMFLEX rollouts.</p>
@@ -473,6 +455,6 @@
     </section>
   </main>
 
-  <script src="./app.js?v=20261212f" defer></script>
+  <script src="./app.js?v=20261212g" defer></script>
 </body>
 </html>
