@@ -24,7 +24,7 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261212n" />
+  <link rel="stylesheet" href="./styles.css?v=20261212o" />
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -84,7 +84,10 @@
               <img src="./assets/tiago-fonseca.jpg" alt="Tiago Fonseca" class="hello-avatar" width="76" height="76" />
               <span class="wave-badge" aria-hidden="true">👋</span>
             </div>
-            <h1 class="hero-title">Hello, I am Tiago<span class="title-dot">.</span></h1>
+            <div>
+              <p class="hello-eyebrow">Porto, Portugal · UTC+0 · EU Citizen</p>
+              <h1 class="hero-title">Hello, I am Tiago<span class="title-dot">.</span></h1>
+            </div>
           </div>
 
           <p class="hero-headline">
@@ -113,14 +116,6 @@
         </div>
       </div>
 
-      <div class="location-pin" aria-label="Based in Porto, Portugal">
-        <span class="location-tag">Based in Porto, Portugal</span>
-        <div class="pin-figure" aria-hidden="true">
-          <img src="./assets/porto-pin.webp" alt="" class="pin-img" width="44" height="54" />
-          <span class="pin-shadow"></span>
-        </div>
-      </div>
-
       <a href="#about" class="scroll-hint" aria-label="Get to know me">
         <span>Get to know me</span>
         <svg class="scroll-arrow" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -129,25 +124,36 @@
       </a>
     </section>
 
-    <!-- SCREEN 2: ABOUT ME + 6 CERAMIC 3D MINIATURE HIGHLIGHTS -->
+    <!-- SCREEN 2: ABOUT ME (FLOWING PROSE + HONORS STRIP + 6 CERAMIC MINIATURES) -->
     <section class="snap-section section-ceramic" id="about">
       <div class="container section-frame">
         <div class="about-top reveal">
           <h2>About me</h2>
-          <div class="about-prose">
-            <p>
-              At <strong>SoftCPS (ISEP and INESC TEC)</strong>, I lead a full-time team of <strong>up to seven researchers and engineers</strong>, set the software and ML architecture, and build the core RL, optimisation, backend and job-orchestration stack myself.
-            </p>
-            <p>
-              My main work focuses on constrained multi-agent RL and production ML platforms running on real physical systems, alongside maintaining <strong>LF Energy's CityLearn</strong>, lecturing evening classes at <strong>ISEP</strong> and completing my <strong>PhD in Informatics Engineering at FEUP</strong> (thesis under review).
-            </p>
+          <p class="about-bio">
+            At <strong>SoftCPS (ISEP and INESC TEC)</strong>, I direct a full-time team of <strong>up to seven researchers and engineers</strong>, set the software and ML architecture, and build the core reinforcement learning, optimisation, backend and job-orchestration stack myself. My main work focuses on constrained multi-agent RL and production ML platforms running on real physical systems, alongside serving as <strong>Lead Maintainer of LF Energy's CityLearn</strong>, lecturing evening classes at <strong>ISEP</strong> and completing my <strong>PhD in Informatics Engineering at FEUP</strong> (thesis under review).
+          </p>
+
+          <div class="awards-strip" aria-label="Key honours and awards">
+            <div class="award-chip award-chip-primary">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span><strong>FCT Doctoral Fellowship</strong> · Ranked <strong>4th nationally</strong> (CS &amp; Informatics)</span>
+            </div>
+            <div class="award-chip">
+              <span><strong>Diplomas of Merit</strong> · MSc &amp; BSc (17/20 avg, 20/20 theses)</span>
+            </div>
+            <div class="award-chip">
+              <span><strong>EuroHPC Deucalion</strong> · Supercomputer compute allocation</span>
+            </div>
+            <div class="award-chip">
+              <span><strong>Hackacity Award</strong> · Data Quality (Porto Digital, 2022)</span>
+            </div>
           </div>
         </div>
 
         <div class="ceramic-grid reveal" data-delay="70" aria-label="Key highlights">
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-systems.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-systems.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>24/7 Production AI</strong>
@@ -158,7 +164,7 @@
 
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-team.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-team.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>Up to 7 people</strong>
@@ -169,7 +175,7 @@
 
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-theses.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-theses.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>25 theses</strong>
@@ -180,7 +186,7 @@
 
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-teaching.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-teaching.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>325 students</strong>
@@ -191,7 +197,7 @@
 
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-opensource.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-opensource.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>666★ · 20k+ PyPI</strong>
@@ -202,19 +208,19 @@
 
           <article class="ceramic-tile">
             <div class="ceramic-media">
-              <img src="./assets/kpi-papers.webp" alt="" width="74" height="74" loading="lazy" />
+              <img src="./assets/kpi-papers.webp" alt="" width="68" height="68" loading="lazy" />
             </div>
             <div class="ceramic-copy">
               <strong>19 papers · 287</strong>
               <h3>Peer-Reviewed Research</h3>
-              <p>PhD at <strong>FEUP</strong> (final stage, thesis under review) with an <strong>FCT fellowship ranked 4th</strong> nationally.</p>
+              <p>Published across IEEE, Elsevier and Springer, paired with a <strong>top-4 national PhD fellowship</strong>.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 3: SELECTED WORK -->
+    <!-- SCREEN 3: SELECTED WORK (WITH 6 COLOURFUL CERAMIC 3D MINIATURES) -->
     <section class="snap-section section-ceramic-alt" id="work">
       <div class="container section-frame">
         <div class="section-head-row reveal">
@@ -234,8 +240,13 @@
         <div class="work-grid">
           <article class="work-card reveal" data-tags="mlops product">
             <div class="work-card-head">
-              <h3>Batuta</h3>
-              <span class="work-role">Creator</span>
+              <div class="work-media">
+                <img src="./assets/work-batuta.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>Batuta</h3>
+                <span class="work-role">Creator</span>
+              </div>
             </div>
             <p>Async FastAPI, PostgreSQL and <strong>MCP server</strong> orchestrating containerised PyTorch jobs across Docker, <strong>NVIDIA Blackwell GPUs</strong>, <strong>Jetson Kubernetes</strong> and <strong>EuroHPC Deucalion (SLURM)</strong>.</p>
             <div class="work-tags">
@@ -249,8 +260,13 @@
 
           <article class="work-card reveal" data-tags="rl product">
             <div class="work-card-head">
-              <h3>CityLearn</h3>
-              <span class="work-role">Lead Maintainer · LF Energy</span>
+              <div class="work-media">
+                <img src="./assets/work-citylearn.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>CityLearn</h3>
+                <span class="work-role">Lead Maintainer · LF Energy</span>
+              </div>
             </div>
             <p>Open-source Python Gymnasium RL benchmark (<strong>666 stars</strong>, <strong>20,000+ six-month PyPI downloads</strong>, <strong>1,654 pytest checks</strong>) with EVLearn, PyArrow/Parquet loaders and strict non-leakage causality.</p>
             <div class="work-tags">
@@ -264,8 +280,13 @@
 
           <article class="work-card reveal" data-tags="rl">
             <div class="work-card-head">
-              <h3>Algorithms</h3>
-              <span class="work-role">Lead Author</span>
+              <div class="work-media">
+                <img src="./assets/work-algorithms.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>Algorithms</h3>
+                <span class="work-role">Lead Author</span>
+              </div>
             </div>
             <p>PyTorch training and ONNX export suite (<strong>390+ commits</strong> in the past year) with entity-token attention <strong>TI-MARL</strong>, <strong>MADDPG</strong>, <strong>MATD3</strong>, Transformer policies and <strong>weekly MILP oracles</strong>.</p>
             <div class="work-tags">
@@ -278,8 +299,13 @@
 
           <article class="work-card reveal" data-tags="product">
             <div class="work-card-head">
-              <h3>energAIze UI</h3>
-              <span class="work-role">Lead Author · Apache-2.0</span>
+              <div class="work-media">
+                <img src="./assets/work-ui.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>energAIze UI</h3>
+                <span class="work-role">Lead Author · Apache-2.0</span>
+              </div>
             </div>
             <p><strong>React 18</strong> and <strong>TypeScript</strong> operations console (<strong>320+ commits</strong> in the past year) built for deployment monitoring, forecasting pipelines, KPI inspection and AI training workspaces.</p>
             <div class="work-tags">
@@ -292,8 +318,13 @@
 
           <article class="work-card reveal" data-tags="rl mlops product">
             <div class="work-card-head">
-              <h3>Inference &amp; Fail-Safe</h3>
-              <span class="work-role">Technical Lead</span>
+              <div class="work-media">
+                <img src="./assets/work-safety.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>Inference &amp; Fail-Safe</h3>
+                <span class="work-role">Technical Lead</span>
+              </div>
             </div>
             <p>Production <strong>ONNX Runtime</strong> inference API paired with <strong>deterministic pre-dispatch safety checks</strong> and rule-based fallback before actions reach live hardware.</p>
             <div class="work-tags">
@@ -307,8 +338,13 @@
 
           <article class="work-card work-card-private reveal" data-tags="mlops product">
             <div class="work-card-head">
-              <h3>Production Platform</h3>
-              <span class="work-role">Technical Lead · 35+ Private Repos</span>
+              <div class="work-media">
+                <img src="./assets/work-platform.webp" alt="" width="54" height="54" loading="lazy" />
+              </div>
+              <div>
+                <h3>Production Platform</h3>
+                <span class="work-role">Technical Lead · 35+ Private Repos</span>
+              </div>
             </div>
             <p><strong>Six FastAPI/PostgreSQL microservices</strong>, <strong>four RabbitMQ brokers</strong> and <strong>27 live telemetry collectors</strong> (<strong>980+ private contributions</strong> in the past year) running <strong>OPEVA (-12.8% monthly cost, +7% renewable energy)</strong> and <strong>37 live homes in DEMFLEX</strong>.</p>
             <div class="work-tags">
@@ -370,23 +406,23 @@
       </div>
     </section>
 
-    <!-- SCREEN 5: EDUCATION -->
+    <!-- SCREEN 5: EDUCATION, INTERNATIONAL COURSES & CERTIFICATIONS -->
     <section class="snap-section section-ceramic-alt" id="education">
       <div class="container section-frame">
         <div class="section-head reveal">
-          <h2>Education</h2>
-          <p class="section-sub">Doctoral and graduate training in Informatics and Artificial Intelligence Engineering in Porto.</p>
+          <h2>Education &amp; Training</h2>
+          <p class="section-sub">Academic degrees in Porto, international exchange programmes and cloud and security certifications.</p>
         </div>
 
         <div class="edu-grid reveal" data-delay="60">
           <article class="edu-card">
             <div class="edu-top">
               <span class="edu-period">2023 – present</span>
-              <span class="edu-status">Final stage · thesis under review</span>
+              <span class="edu-status">Thesis under review</span>
             </div>
             <h3>PhD in Informatics Engineering</h3>
             <p class="edu-inst">FEUP · University of Porto</p>
-            <p class="edu-desc">Research on safe and constrained deep multi-agent reinforcement learning, sequential credit assignment and realistic benchmarks. Awarded a national <strong>FCT Doctoral Fellowship ranked 4th</strong> in Computer Science and Informatics.</p>
+            <p class="edu-desc">Safe and constrained deep multi-agent RL, sequential credit assignment and realistic benchmarks. Awarded an <strong>FCT Doctoral Fellowship ranked 4th nationally</strong> in Computer Science and Informatics.</p>
           </article>
 
           <article class="edu-card">
@@ -396,7 +432,7 @@
             </div>
             <h3>MSc in Artificial Intelligence Engineering</h3>
             <p class="edu-inst">ISEP · Polytechnic of Porto</p>
-            <p class="edu-desc">Graduated with a <strong>17/20 average</strong> and a <strong>20/20 dissertation</strong> on multi-agent reinforcement learning for electric-vehicle charging and energy management.</p>
+            <p class="edu-desc">Graduated with a <strong>17/20 average</strong> and a <strong>20/20 dissertation</strong> on multi-agent reinforcement learning for electric-vehicle charging and energy communities.</p>
           </article>
 
           <article class="edu-card">
@@ -409,59 +445,298 @@
             <p class="edu-desc">Graduated with a <strong>17/20 average</strong> and a <strong>20/20 final project</strong> designing an applied smart-grid energy management system.</p>
           </article>
         </div>
+
+        <div class="edu-extras reveal" data-delay="110">
+          <div class="edu-extra-box">
+            <h3 class="edu-subhead">International Programmes &amp; Courses</h3>
+            <ul class="edu-list">
+              <li>
+                <div>
+                  <strong>Erasmus+ Summer School: AI for Industry Programme</strong>
+                  <span>Technische Hochschule Deggendorf (Germany)</span>
+                </div>
+                <span class="edu-meta">2022</span>
+              </li>
+              <li>
+                <div>
+                  <strong>AWS Cloud Architecting (10 ECTS) &amp; Cloud Foundations (5 ECTS)</strong>
+                  <span>Haaga-Helia University of Applied Sciences (Finland) · <strong>Grade 5/5</strong></span>
+                </div>
+                <span class="edu-meta">2020 – 2021</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="edu-extra-box">
+            <h3 class="edu-subhead">Certifications</h3>
+            <ul class="edu-list">
+              <li>
+                <div>
+                  <strong>Microsoft Certified: Azure Fundamentals</strong>
+                  <span>Microsoft</span>
+                </div>
+                <span class="edu-meta">2021</span>
+              </li>
+              <li>
+                <div>
+                  <strong>AWS Academy Cloud Foundations &amp; Practitioner Essentials</strong>
+                  <span>Amazon Web Services (AWS)</span>
+                </div>
+                <span class="edu-meta">2020</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Certified Ethical Hacker (CEH)</strong>
+                  <span>EC-Council</span>
+                </div>
+                <span class="edu-meta">2020 – 2023</span>
+              </li>
+              <li>
+                <div>
+                  <strong>Cisco CCNA Routing &amp; Switching · Cybersecurity</strong>
+                  <span>Cisco</span>
+                </div>
+                <span class="edu-meta">2020 – 2023</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SCREEN 6: RESEARCH, STACK & FOOTER -->
+    <!-- SCREEN 6: RESEARCH & ALL 24 PUBLICATIONS (INTERNAL SCROLLBOX + FOOTER) -->
     <section class="snap-section section-ceramic section-final" id="research">
       <div class="container section-frame">
-        <div class="section-head reveal">
-          <h2>Research &amp; Publications</h2>
-          <p class="section-sub"><strong>19 peer-reviewed publications</strong> and <strong>287 citations</strong> across reinforcement learning, simulation benchmarks and multi-agent control.</p>
+        <div class="section-head-row reveal">
+          <div class="section-head">
+            <h2>Research &amp; Publications</h2>
+            <p class="section-sub"><strong>19 peer-reviewed publications</strong> (24 total works including preprints and thesis) and <strong>287 citations</strong>.</p>
+          </div>
+          <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="text-link">Google Scholar →</a>
         </div>
 
-        <div class="pub-table reveal" data-delay="60">
-          <article class="pub-row">
-            <span class="pub-year">2026</span>
-            <div class="pub-info">
-              <h3>CityLearn v3: A Configurable Simulation and Evaluation Framework for Realistic Control Studies of Renewable Energy Communities</h3>
-              <p><strong>T. Fonseca</strong>, L. L. Ferreira, A. Sousa, A. Mohammadi, Z. Nagy · Preprint, arXiv:2609.21570</p>
-            </div>
-            <a href="https://arxiv.org/abs/2609.21570" target="_blank" rel="noopener" class="row-link">Preprint →</a>
-          </article>
+        <div class="pub-shell reveal" data-delay="60">
+          <div class="pub-shell-bar">
+            <span>Complete publication record (2022 – 2026)</span>
+            <span class="pub-scroll-hint">Scroll list to browse all 24 works</span>
+          </div>
 
-          <article class="pub-row">
-            <span class="pub-year">2025</span>
-            <div class="pub-info">
-              <h3>Control of Renewable Energy Communities using AI and Real-World Data</h3>
-              <p><strong>T. Fonseca</strong>, C. Sousa, R. Venâncio, P. Pires, R. Severino, P. Rodrigues, P. Paiva, L. L. Ferreira · IEEE ETFA</p>
-            </div>
-            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="row-link">Scholar →</a>
-          </article>
+          <div class="pub-scroll" tabindex="0" aria-label="Scrollable list of all 24 publications">
+            <article class="pub-row">
+              <span class="pub-year">2026</span>
+              <div class="pub-info">
+                <h3>Electric vehicle charging data for flexibility research: A systematic review</h3>
+                <p>Journal of Energy Storage · Elsevier</p>
+              </div>
+              <a href="https://doi.org/10.1016/j.est.2026.125952" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
 
-          <article class="pub-row">
-            <span class="pub-year">2025</span>
-            <div class="pub-info">
-              <h3>EVLearn: Extending the CityLearn Framework with Electric Vehicle Simulation</h3>
-              <p><strong>T. Fonseca</strong>, L. L. Ferreira, B. Cabral, R. Severino, K. Nweye, D. Ghose, Z. Nagy · Energy Informatics 8</p>
-            </div>
-            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="row-link">Scholar →</a>
-          </article>
+            <article class="pub-row">
+              <span class="pub-year">2026</span>
+              <div class="pub-info">
+                <h3>CityLearn v3: A Configurable Simulation and Evaluation Framework for Realistic Control Studies of Renewable Energy Communities</h3>
+                <p>Preprint · arXiv:2609.21570</p>
+              </div>
+              <a href="https://arxiv.org/abs/2609.21570" target="_blank" rel="noopener" class="row-link">arXiv →</a>
+            </article>
 
-          <article class="pub-row">
-            <span class="pub-year">2024</span>
-            <div class="pub-info">
-              <h3>EnergAIze: Multi Agent Deep Deterministic Policy Gradient for Vehicle-to-Grid Energy Management</h3>
-              <p><strong>T. Fonseca</strong>, L. L. Ferreira, B. Cabral, R. Severino, I. Praça · IEEE SmartGridComm</p>
-            </div>
-            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="row-link">Scholar →</a>
-          </article>
-        </div>
+            <article class="pub-row">
+              <span class="pub-year">2026</span>
+              <div class="pub-info">
+                <h3>Can intelligent Renewable Energy Communities deliver on equity for a just energy transition? A policy oriented demonstrator analysis</h3>
+                <p>Energy Research &amp; Social Science · Elsevier</p>
+              </div>
+              <a href="https://doi.org/10.1016/j.erss.2026.104584" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
 
-        <div class="research-bottom reveal" data-delay="100">
-          <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="text-link">See all 19 publications on Google Scholar →</a>
-          <div class="stack-strip" aria-label="Core technologies">
-            <span>Python</span><span>PyTorch</span><span>Multi-Agent RL</span><span>MPC / MILP</span><span>ONNX Runtime</span><span>FastAPI</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>SLURM</span><span>MLflow</span><span>MCP</span><span>TypeScript / React</span><span>AWS</span>
+            <article class="pub-row">
+              <span class="pub-year">2025</span>
+              <div class="pub-info">
+                <h3>Control of Renewable Energy Communities using AI and Real-World Data</h3>
+                <p>IEEE 30th International Conference on Emerging Technologies and Factory Automation (ETFA)</p>
+              </div>
+              <a href="https://doi.org/10.1109/ETFA65518.2025.11205562" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2025</span>
+              <div class="pub-info">
+                <h3>Percepta: High Performance Stream Processing at the Edge</h3>
+                <p>IEEE 30th International Conference on Emerging Technologies and Factory Automation (ETFA)</p>
+              </div>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11205806/" target="_blank" rel="noopener" class="row-link">IEEE →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2025</span>
+              <div class="pub-info">
+                <h3>PulseCharge: Enabling Interoperability in EV Data</h3>
+                <p>INForum 2025 · Conference communication</p>
+              </div>
+              <a href="https://inforum2025.xdi.uevora.pt/index.php/programa/" target="_blank" rel="noopener" class="row-link">Link →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2025</span>
+              <div class="pub-info">
+                <h3>Constrained adversarial learning for automated software testing: a literature review</h3>
+                <p>Discover Applied Sciences · Springer</p>
+              </div>
+              <a href="https://doi.org/10.1007/s42452-025-07073-3" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2025</span>
+              <div class="pub-info">
+                <h3>EVLearn: extending the CityLearn framework with electric vehicle simulation</h3>
+                <p>Energy Informatics 8 · Springer</p>
+              </div>
+              <a href="https://doi.org/10.1186/s42162-024-00445-w" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>FlexiGen: Stochastic Dataset Generator for Electric Vehicle Charging Energy Flexibility</h3>
+                <p>Preprint · arXiv:2411.07040</p>
+              </div>
+              <a href="https://arxiv.org/abs/2411.07040" target="_blank" rel="noopener" class="row-link">arXiv →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>CityLearn v2: energy-flexible, resilient, occupant-centric, and carbon-aware management of grid-interactive communities</h3>
+                <p>Journal of Building Performance Simulation · Taylor &amp; Francis</p>
+              </div>
+              <a href="https://doi.org/10.1080/19401493.2024.2418813" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>EnergAIze: Multi Agent Deep Deterministic Policy Gradient for Vehicle-to-Grid Energy Management</h3>
+                <p>IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm)</p>
+              </div>
+              <a href="https://doi.org/10.1109/SmartGridComm60555.2024.10738095" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>Multiprotocol Middleware Translator for IoT</h3>
+                <p>27th Euromicro Conference on Digital System Design (DSD)</p>
+              </div>
+              <a href="https://doi.org/10.1109/DSD64264.2024.00051" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>Multi-Agent Reinforcement Learning for Side-by-Side Navigation of Autonomous Wheelchairs</h3>
+                <p>IEEE International Conference on Autonomous Robot Systems and Competitions (ICARSC)</p>
+              </div>
+              <a href="https://doi.org/10.1109/ICARSC61747.2024.10535919" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>Low-Cost Multi-Agent System for Physical Security in Smart Buildings</h3>
+                <p>AIP Conference Proceedings</p>
+              </div>
+              <a href="https://doi.org/10.1063/5.0185830" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2024</span>
+              <div class="pub-info">
+                <h3>Unravelling Network-Based Intrusion Detection: A Neutrosophic Rule Mining and Optimization Framework</h3>
+                <p>European Symposium on Research in Computer Security (ESORICS) · Springer LNCS</p>
+              </div>
+              <a href="https://doi.org/10.1007/978-3-031-54129-2_4" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2023</span>
+              <div class="pub-info">
+                <h3>A Multi-Agent Reinforcement Learning Approach to Integrate Flexible Assets into Energy Communities</h3>
+                <p>MSc Dissertation · ISEP, Polytechnic of Porto (Grade 20/20)</p>
+              </div>
+              <a href="https://hdl.handle.net/10400.22/24068" target="_blank" rel="noopener" class="row-link">Thesis →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2023</span>
+              <div class="pub-info">
+                <h3>From Data to Action: Exploring AI and IoT-Driven Solutions for Smarter Cities</h3>
+                <p>International Symposium on Distributed Computing and Artificial Intelligence (DCAI) · Springer</p>
+              </div>
+              <a href="https://doi.org/10.1007/978-3-031-38333-5_5" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2023</span>
+              <div class="pub-info">
+                <h3>A Scalable Clustered Architecture for Cyber-Physical Systems</h3>
+                <p>IEEE 21st International Conference on Industrial Informatics (INDIN)</p>
+              </div>
+              <a href="https://doi.org/10.1109/INDIN51400.2023.10217924" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2023</span>
+              <div class="pub-info">
+                <h3>Dataset for identifying maintenance needs of home appliances using artificial intelligence</h3>
+                <p>Data in Brief · Elsevier</p>
+              </div>
+              <a href="https://doi.org/10.1016/j.dib.2023.109068" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2022</span>
+              <div class="pub-info">
+                <h3>A Multi-policy Framework for Deep Learning-based Fake News Detection</h3>
+                <p>International Symposium on Distributed Computing and Artificial Intelligence (DCAI) · Springer</p>
+              </div>
+              <a href="https://doi.org/10.1007/978-3-031-20859-1_13" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2022</span>
+              <div class="pub-info">
+                <h3>Flexible Loads Scheduling Algorithms for Renewable Energy Communities</h3>
+                <p>Energies · MDPI</p>
+              </div>
+              <a href="https://doi.org/10.3390/en15238875" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2022</span>
+              <div class="pub-info">
+                <h3>An IoT Cloud and Big Data Architecture for the Maintenance of Home Appliances</h3>
+                <p>IEEE 48th Annual Conference of the Industrial Electronics Society (IECON)</p>
+              </div>
+              <a href="https://doi.org/10.1109/IECON49645.2022.9968580" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2022</span>
+              <div class="pub-info">
+                <h3>Flexigy Smart-grid Architecture</h3>
+                <p>SENSORNETS 2022 · SCITEPRESS</p>
+              </div>
+              <a href="https://doi.org/10.5220/0010918400003118" target="_blank" rel="noopener" class="row-link">DOI →</a>
+            </article>
+
+            <article class="pub-row">
+              <span class="pub-year">2021</span>
+              <div class="pub-info">
+                <h3>The Cluster-based Architecture of Ferrovia 4.0</h3>
+                <p>INForum · Conference poster</p>
+              </div>
+              <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NJ7znM0AAAAJ&amp;pagesize=100&amp;citation_for_view=NJ7znM0AAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener" class="row-link">Scholar →</a>
+            </article>
           </div>
         </div>
       </div>
