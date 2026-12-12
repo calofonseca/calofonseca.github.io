@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiago Fonseca | Energy AI, Multi-Agent RL &amp; ML Systems</title>
+  <meta name="description" content="Tiago Fonseca is an AI systems engineer, RL researcher and technical lead in Porto, Portugal. Lead maintainer of LF Energy CityLearn, creator of Batuta, and technical lead behind live multi-agent RL energy control deployments." />
+  <meta property="og:title" content="Tiago Fonseca | Energy AI, Multi-Agent RL &amp; ML Systems" />
+  <meta property="og:description" content="Multi-agent reinforcement learning, mathematical optimisation baselines and production ML infrastructure for live electricity grids." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calofonseca.github.io/" />
+  <meta property="og:image" content="https://calofonseca.github.io/assets/tiago-fonseca.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#intro" class="brand" aria-label="Tiago Fonseca home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">tiago.fonseca</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#impact" data-nav="impact">Impact</a>
+        <a href="#pipeline" data-nav="pipeline">Pipeline</a>
+        <a href="#dispatch-lab" data-nav="dispatch-lab">Dispatch Lab</a>
+        <a href="#systems" data-nav="systems">Systems</a>
+        <a href="#research" data-nav="research">Research</a>
+        <a href="#background" data-nav="background">Background</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="./CV_Tiago_Fonseca.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <span>CV (PDF)</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="chapter-rail" aria-label="Page chapters">
+    <a href="#intro" class="rail-dot is-active" data-section="intro"><span class="rail-label">01 Intro</span></a>
+    <a href="#impact" class="rail-dot" data-section="impact"><span class="rail-label">02 Live Impact</span></a>
+    <a href="#pipeline" class="rail-dot" data-section="pipeline"><span class="rail-label">03 Pipeline</span></a>
+    <a href="#dispatch-lab" class="rail-dot" data-section="dispatch-lab"><span class="rail-label">04 Dispatch Lab</span></a>
+    <a href="#systems" class="rail-dot" data-section="systems"><span class="rail-label">05 Systems</span></a>
+    <a href="#research" class="rail-dot" data-section="research"><span class="rail-label">06 Research</span></a>
+    <a href="#background" class="rail-dot" data-section="background"><span class="rail-label">07 Background</span></a>
+  </aside>
+
+  <main>
+    <!-- 01 / HERO -->
+    <section class="hero section" id="intro" data-chapter="01">
+      <canvas id="gridCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Porto, Portugal · UTC+0 · PhD Final Stage (FEUP)</span>
+          </div>
+
+          <h1 class="hero-title reveal" data-delay="80">
+            Multi-Agent RL &amp; ML Systems for <span class="text-gradient">Live Electricity Grids.</span>
+          </h1>
+
+          <p class="hero-lead reveal" data-delay="160">
+            I am Tiago Fonseca, an AI systems engineer, RL researcher and technical lead with nearly six years taking reinforcement learning, mathematical optimisation baselines and distributed ML platforms into live industrial and residential grid operation.
+          </p>
+
+          <div class="hero-cta reveal" data-delay="240">
+            <a href="#pipeline" class="btn btn-primary">
+              <span>Explore the Architecture</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#dispatch-lab" class="btn btn-secondary">
+              <span>Interactive 24h Dispatch Lab</span>
+            </a>
+          </div>
+
+          <div class="hero-links reveal" data-delay="300">
+            <a href="https://github.com/calofonseca" target="_blank" rel="noopener" class="social-chip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/tiago-calof/" target="_blank" rel="noopener" class="social-chip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="social-chip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 13.72L5 12.9v4.35c0 1.66 3.13 3 7 3s7-1.34 7-3V12.9l-7 3.82Z"/></svg>
+              <span>Google Scholar</span>
+            </a>
+            <a href="./CV_Tiago_Fonseca.pdf" target="_blank" rel="noopener" class="social-chip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+              <span>CV PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap reveal" data-delay="200">
+          <div class="profile-card spotlight-card">
+            <div class="profile-card-top">
+              <img src="./assets/tiago-fonseca.jpg" alt="Portrait of Tiago Fonseca" class="profile-avatar" width="84" height="84" />
+              <div>
+                <p class="mono-kicker">LEAD MAINTAINER · TECHNICAL LEAD</p>
+                <h2 class="profile-name">Tiago Fonseca</h2>
+                <p class="profile-org">SoftCPS Research Group · ISEP / INESC TEC</p>
+              </div>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-item">
+                <span class="telemetry-label">OPEN SOURCE</span>
+                <span class="telemetry-val accent-emerald">CityLearn (LF Energy)</span>
+                <span class="telemetry-sub">666 stars · 20k+ PyPI / 6m</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">PRODUCTION GRID</span>
+                <span class="telemetry-val accent-amber">OPEVA &amp; DEMFLEX</span>
+                <span class="telemetry-sub">-12.8% cost · 37 live homes</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">COMPUTE PLATFORM</span>
+                <span class="telemetry-val accent-sky">Batuta Orchestrator</span>
+                <span class="telemetry-sub">Blackwell · K8s · SLURM · MCP</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">LEADERSHIP</span>
+                <span class="telemetry-val">Up to 7 Engineers</span>
+                <span class="telemetry-sub">35+ interviews · CI/CD · Linear</span>
+              </div>
+            </div>
+
+            <div class="terminal-strip" aria-label="Live stack summary">
+              <span class="terminal-prompt">$</span>
+              <span class="terminal-cmd" id="terminalRotator">deploy --policy ti-marl.onnx --sites 37</span>
+              <span class="terminal-cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#impact" class="scroll-cue" aria-label="Scroll to live impact">
+        <span class="mono-kicker">SCROLL TO EXPLORE</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 02 / LIVE IMPACT -->
+    <section class="section section-compact" id="impact" data-chapter="02">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="chapter-tag">02 / LIVE IMPACT</p>
+          <h2>Verified numbers from production grids and open-source software.</h2>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card spotlight-card reveal" data-delay="40">
+            <div class="metric-number accent-emerald" data-count="-12.8" data-decimals="1" data-suffix="%">-12.8%</div>
+            <h3>Average Electricity Cost</h3>
+            <p>Measured in live OPEVA operation across an EV-charging office (19 chargers, 446 kW), a solar factory, stationary batteries and nine homes, alongside a 7% gain in renewable energy use.</p>
+          </article>
+
+          <article class="metric-card spotlight-card reveal" data-delay="100">
+            <div class="metric-number accent-sky" data-count="37" data-decimals="0">37</div>
+            <h3>Live Homes Controlled</h3>
+            <p>Active residential DEMFLEX pilot running entity-token attention TI-MARL with zero-shot transfer across changing household equipment, ONNX Runtime serving and pre-dispatch safety checks.</p>
+          </article>
+
+          <article class="metric-card spotlight-card reveal" data-delay="160">
+            <div class="metric-number accent-amber" data-count="666" data-decimals="0" data-suffix="★">666★</div>
+            <h3>CityLearn on GitHub</h3>
+            <p>Linux Foundation Energy benchmark with 229 forks and over 20,000 six-month PyPI downloads. Maintained across 710+ commits, 21+ v3 releases and 1,654 automated pytest checks.</p>
+          </article>
+
+          <article class="metric-card spotlight-card reveal" data-delay="220">
+            <div class="metric-number" data-count="3350" data-decimals="0" data-suffix="+">3,350+</div>
+            <h3>Contributions in Past Year</h3>
+            <p>Sustained public and private engineering output spanning CityLearn, Algorithms, Batuta, energAIze UI and more than 35 private production and research repositories.</p>
+          </article>
+
+          <article class="metric-card spotlight-card reveal" data-delay="280">
+            <div class="metric-number accent-emerald" data-count="287" data-decimals="0">287</div>
+            <h3>Academic Citations</h3>
+            <p>Across 19 peer-reviewed publications in reinforcement learning, smart grids and energy communities, paired with an FCT Doctoral Fellowship ranked 4th nationally.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / INTERACTIVE ARCHITECTURE PIPELINE -->
+    <section class="section" id="pipeline" data-chapter="03">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="chapter-tag">03 / SYSTEM ARCHITECTURE</p>
+          <h2>From causal simulation to live grid dispatch.</h2>
+          <p class="section-sub">Click each stage to step through how algorithms, compute orchestration, safety layers and field telemetry connect in production.</p>
+        </div>
+
+        <div class="pipeline-shell reveal" data-delay="80">
+          <div class="pipeline-track" role="tablist" aria-label="Architecture stages">
+            <button class="pipeline-node is-active" role="tab" aria-selected="true" data-stage="0" type="button">
+              <span class="node-index">01</span>
+              <span class="node-title">Causal Simulation</span>
+              <span class="node-meta">CityLearn v3 · 400-Site Generator</span>
+            </button>
+            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
+
+            <button class="pipeline-node" role="tab" aria-selected="false" data-stage="1" type="button">
+              <span class="node-index">02</span>
+              <span class="node-title">Distributed Training</span>
+              <span class="node-meta">Algorithms · Batuta · SLURM / K8s</span>
+            </button>
+            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
+
+            <button class="pipeline-node" role="tab" aria-selected="false" data-stage="2" type="button">
+              <span class="node-index">03</span>
+              <span class="node-title">Serving &amp; Fail-Safe</span>
+              <span class="node-meta">ONNX · 6 FastAPI · 4 RabbitMQ</span>
+            </button>
+            <div class="pipeline-connector" aria-hidden="true"><span class="flow-pulse"></span></div>
+
+            <button class="pipeline-node" role="tab" aria-selected="false" data-stage="3" type="button">
+              <span class="node-index">04</span>
+              <span class="node-title">Live Grid Field Ops</span>
+              <span class="node-meta">OPEVA · 37-Home DEMFLEX</span>
+            </button>
+          </div>
+
+          <div class="pipeline-stage-panel spotlight-card" id="pipelinePanel" role="tabpanel" aria-live="polite">
+            <div class="stage-content" id="stageContent"></div>
+            <div class="stage-footer">
+              <div class="stage-dots" id="stageDots" aria-hidden="true"></div>
+              <div class="stage-controls">
+                <button class="btn btn-secondary btn-sm" id="prevStageBtn" type="button">Previous</button>
+                <button class="btn btn-primary btn-sm" id="nextStageBtn" type="button">Next Stage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / INTERACTIVE 24H DISPATCH LAB -->
+    <section class="section" id="dispatch-lab" data-chapter="04">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="chapter-tag">04 / INTERACTIVE DISPATCH LAB</p>
+          <h2>Why constrained Multi-Agent RL and deterministic fail-safes matter.</h2>
+          <p class="section-sub">Switch controllers and inject grid disturbances below to inspect how dynamic tariffs, solar generation, battery dispatch, EV charging and transformer limits interact across 24 hours.</p>
+        </div>
+
+        <div class="lab-shell spotlight-card reveal" data-delay="100">
+          <div class="lab-toolbar">
+            <div class="segmented" role="group" aria-label="Select controller mode">
+              <button class="seg-btn" data-mode="naive" type="button">Uncontrolled</button>
+              <button class="seg-btn" data-mode="rbc" type="button">Rule-Based Baseline</button>
+              <button class="seg-btn is-active" data-mode="marl" type="button">TI-MARL + Fail-Safe</button>
+            </div>
+
+            <div class="lab-switches">
+              <label class="toggle-chip">
+                <input type="checkbox" id="failSafeToggle" checked />
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span>Pre-Dispatch Fail-Safe</span>
+              </label>
+
+              <label class="toggle-chip">
+                <input type="checkbox" id="evSurgeToggle" />
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span>Evening EV Surge</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lab-kpis">
+            <div class="lab-kpi">
+              <span class="telemetry-label">DAILY COMMUNITY COST</span>
+              <strong id="kpiCost" class="accent-emerald">€0.00</strong>
+              <span id="kpiCostDelta" class="lab-kpi-sub">vs uncontrolled baseline</span>
+            </div>
+            <div class="lab-kpi">
+              <span class="telemetry-label">PEAK NET GRID IMPORT</span>
+              <strong id="kpiPeak" class="accent-sky">0.0 kW</strong>
+              <span class="lab-kpi-sub">Transformer limit 42.0 kW</span>
+            </div>
+            <div class="lab-kpi">
+              <span class="telemetry-label">SOLAR SELF-CONSUMPTION</span>
+              <strong id="kpiSolar" class="accent-amber">0%</strong>
+              <span class="lab-kpi-sub">Local PV utilised on site</span>
+            </div>
+            <div class="lab-kpi">
+              <span class="telemetry-label">GRID LIMIT VIOLATIONS</span>
+              <strong id="kpiViolations">0 steps</strong>
+              <span id="kpiGuardStatus" class="lab-kpi-sub">Guard verified pre-dispatch</span>
+            </div>
+          </div>
+
+          <div class="lab-canvas-wrap">
+            <canvas id="dispatchCanvas" width="980" height="340" aria-label="Interactive 24-hour energy community dispatch chart"></canvas>
+          </div>
+
+          <div class="lab-legend">
+            <span><i class="swatch swatch-import"></i>Net Grid Import (kW)</span>
+            <span><i class="swatch swatch-solar"></i>Solar PV Generation (kW)</span>
+            <span><i class="swatch swatch-price"></i>Dynamic Electricity Tariff (€/kWh)</span>
+            <span><i class="swatch swatch-limit"></i>Transformer Limit (42 kW)</span>
+          </div>
+
+          <p class="lab-footnote">
+            Illustrative 24-hour community simulation rendered client-side to visualise tariff arbitrage, battery peak shaving and hard pre-dispatch safety checks studied in CityLearn, OPEVA and DEMFLEX.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / FEATURED SYSTEMS -->
+    <section class="section" id="systems" data-chapter="05">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="chapter-tag">05 / SYSTEMS &amp; OPEN SOURCE</p>
+            <h2>Software built to run outside notebooks.</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="rl" type="button">RL &amp; Simulation</button>
+            <button class="filter-btn" data-filter="mlops" type="button">MLOps &amp; Infra</button>
+            <button class="filter-btn" data-filter="production" type="button">Live Production</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card spotlight-card reveal" data-tags="rl production">
+            <div class="project-top">
+              <span class="project-badge badge-emerald">LF Energy · Open Source</span>
+              <span class="project-role">Lead Maintainer</span>
+            </div>
+            <h3>CityLearn</h3>
+            <p>Open-source Python Gymnasium simulation and RL benchmark for buildings, solar PV, batteries, EVs, dynamic pricing and grid flexibility. Authored EVLearn and led v3 across 21+ releases with PyArrow/Parquet loaders, strict non-leakage causality and 1,654 pytest checks.</p>
+            <div class="project-metrics">
+              <span>666 stars</span>
+              <span>229 forks</span>
+              <span>20k+ PyPI / 6m</span>
+              <span>710+ commits</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/citylearn-project/CityLearn" target="_blank" rel="noopener">GitHub Repository →</a>
+              <a href="https://arxiv.org/abs/2609.21570" target="_blank" rel="noopener">v3 Paper →</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-tags="rl production">
+            <div class="project-top">
+              <span class="project-badge badge-sky">PyTorch · ONNX · MILP</span>
+              <span class="project-role">Lead Author</span>
+            </div>
+            <h3>Algorithms</h3>
+            <p>PyTorch training, benchmarking and ONNX export suite for energy community controllers, implementing entity-token attention TI-MARL with zero-shot transfer across asset changes, MADDPG, MATD3, Transformer policies and weekly MILP oracles.</p>
+            <div class="project-metrics">
+              <span>390+ commits / yr</span>
+              <span>50+ PRs / yr</span>
+              <span>TI-MARL &amp; MILP</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Soft-CPS-Research-Group/Algorithms" target="_blank" rel="noopener">GitHub Repository →</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-tags="mlops">
+            <div class="project-top">
+              <span class="project-badge badge-amber">Compute Orchestration</span>
+              <span class="project-role">Creator</span>
+            </div>
+            <h3>Batuta</h3>
+            <p>Async Python, FastAPI, PostgreSQL, web console and MCP server orchestrating containerised PyTorch training and evaluation jobs across local servers, NVIDIA Blackwell GPUs, a Jetson Kubernetes cluster and EuroHPC SLURM (Deucalion), tracked in MLflow.</p>
+            <div class="project-metrics">
+              <span>FastAPI &amp; MCP</span>
+              <span>Docker &amp; K8s</span>
+              <span>EuroHPC SLURM</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Soft-CPS-Research-Group/batuta" target="_blank" rel="noopener">GitHub Repository →</a>
+              <a href="https://soft-cps-research-group.github.io/batuta/" target="_blank" rel="noopener">Documentation →</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-tags="mlops production">
+            <div class="project-top">
+              <span class="project-badge badge-sky">Apache-2.0 · Frontend</span>
+              <span class="project-role">Lead Author</span>
+            </div>
+            <h3>energAIze UI</h3>
+            <p>React 18 and TypeScript operations console built to manage renewable energy communities, household equipment, solar and load forecasting pipelines, real-time KPIs and scheduled AI training experiments.</p>
+            <div class="project-metrics">
+              <span>React 18</span>
+              <span>TypeScript</span>
+              <span>320+ commits / yr</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Soft-CPS-Research-Group/energaize_ui" target="_blank" rel="noopener">GitHub Repository →</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-tags="rl mlops production">
+            <div class="project-top">
+              <span class="project-badge badge-emerald">Production Serving</span>
+              <span class="project-role">Technical Lead</span>
+            </div>
+            <h3>energAIze Inference &amp; Fail-Safe</h3>
+            <p>Production ONNX Runtime inference API paired with deterministic pre-dispatch safety checks and rule-based fallback logic that verifies equipment and transformer limits before actions reach live hardware.</p>
+            <div class="project-metrics">
+              <span>ONNX Runtime</span>
+              <span>FastAPI &amp; Docker</span>
+              <span>Safe Pre-Dispatch</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Soft-CPS-Research-Group/energAIze_inference" target="_blank" rel="noopener">Inference API →</a>
+              <a href="https://github.com/Soft-CPS-Research-Group/energAIze_fail_safe" target="_blank" rel="noopener">Fail-Safe Service →</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card project-card-private reveal" data-tags="mlops production">
+            <div class="project-top">
+              <span class="project-badge badge-muted">35+ Private Repositories</span>
+              <span class="project-role">Technical Lead</span>
+            </div>
+            <h3>Private Production &amp; Research Platform</h3>
+            <p>Private organisation services behind live OPEVA and 37-home DEMFLEX operations, including six Dockerised async FastAPI and PostgreSQL microservices, four RabbitMQ brokers, 27 live telemetry collectors, forecasting pipelines and partner integration services.</p>
+            <div class="project-metrics">
+              <span>980+ private contribs / yr</span>
+              <span>6 microservices</span>
+              <span>27 collectors</span>
+            </div>
+            <div class="project-links">
+              <span class="private-note">Private industrial and research repositories (architecture summary only)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / RESEARCH & PUBLICATIONS -->
+    <section class="section" id="research" data-chapter="06">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="chapter-tag">06 / RESEARCH &amp; PUBLICATIONS</p>
+          <h2>19 peer-reviewed papers and 287 citations.</h2>
+          <p class="section-sub">PhD in Informatics Engineering at FEUP (University of Porto, final stage, thesis under review), funded by an FCT Doctoral Fellowship ranked 4th nationally in Computer Science and Informatics.</p>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card spotlight-card reveal" data-delay="40">
+            <div class="pub-year">2026</div>
+            <div class="pub-body">
+              <h3>CityLearn v3: A Configurable Simulation and Evaluation Framework for Realistic Control Studies of Renewable Energy Communities</h3>
+              <p class="pub-authors"><strong>T. Fonseca</strong>, L. L. Ferreira, A. Sousa, A. Mohammadi, Z. Nagy</p>
+              <p class="pub-venue">Preprint · arXiv:2609.21570</p>
+            </div>
+            <a href="https://arxiv.org/abs/2609.21570" target="_blank" rel="noopener" class="pub-action">Read Preprint →</a>
+          </article>
+
+          <article class="pub-card spotlight-card reveal" data-delay="100">
+            <div class="pub-year">2025</div>
+            <div class="pub-body">
+              <h3>Control of Renewable Energy Communities using AI and Real-World Data</h3>
+              <p class="pub-authors"><strong>T. Fonseca</strong>, C. Sousa, R. Venâncio, P. Pires, R. Severino, P. Rodrigues, P. Paiva, L. L. Ferreira</p>
+              <p class="pub-venue">IEEE ETFA 2025</p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="pub-action">Scholar →</a>
+          </article>
+
+          <article class="pub-card spotlight-card reveal" data-delay="160">
+            <div class="pub-year">2025</div>
+            <div class="pub-body">
+              <h3>EVLearn: Extending the CityLearn Framework with Electric Vehicle Simulation</h3>
+              <p class="pub-authors"><strong>T. Fonseca</strong>, L. L. Ferreira, B. Cabral, R. Severino, K. Nweye, D. Ghose, Z. Nagy</p>
+              <p class="pub-venue">Energy Informatics 8, 2025</p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="pub-action">Scholar →</a>
+          </article>
+
+          <article class="pub-card spotlight-card reveal" data-delay="220">
+            <div class="pub-year">2024</div>
+            <div class="pub-body">
+              <h3>EnergAIze: Multi Agent Deep Deterministic Policy Gradient for Vehicle-to-Grid Energy Management</h3>
+              <p class="pub-authors"><strong>T. Fonseca</strong>, L. L. Ferreira, B. Cabral, R. Severino, I. Praça</p>
+              <p class="pub-venue">IEEE SmartGridComm 2024</p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="pub-action">Scholar →</a>
+          </article>
+        </div>
+
+        <div class="pub-footer reveal">
+          <a href="https://scholar.google.com/citations?user=NJ7znM0AAAAJ" target="_blank" rel="noopener" class="btn btn-secondary">
+            <span>View all 19 publications on Google Scholar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / EXPERIENCE, TEACHING & EDUCATION -->
+    <section class="section" id="background" data-chapter="07">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="chapter-tag">07 / EXPERIENCE &amp; BACKGROUND</p>
+          <h2>Leadership, teaching and academic foundation.</h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-line" aria-hidden="true"><div class="timeline-line-fill" id="timelineFill"></div></div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card spotlight-card">
+              <div class="timeline-meta">
+                <span class="mono-kicker">FEB 2021 – PRESENT</span>
+                <span class="timeline-loc">SoftCPS Research Group · ISEP &amp; INESC TEC</span>
+              </div>
+              <h3>Project Leader &amp; Technical Lead, Applied AI &amp; ML Systems</h3>
+              <p>Joined as the group's first researcher and led up to seven full-time researchers and developers through live industrial rollouts (OPEVA and DEMFLEX). Co-wrote the approved DEMFLEX proposal, interviewed over 35 candidates in one year, onboarded engineers and introduced pull-request reviews, pytest, strict mypy, ruff, CI/CD and Linear task tracking.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card spotlight-card">
+              <div class="timeline-meta">
+                <span class="mono-kicker">FEB 2024 – PRESENT</span>
+                <span class="timeline-loc">ISEP · Polytechnic of Porto</span>
+              </div>
+              <h3>Invited Assistant Professor (Evening Lecturing, 4h/week)</h3>
+              <p>Taught 325 student enrolments across 13 BSc, MSc and postgraduate classes in Systems Architecture, Multi-Agent Systems (authoring the RL and MARL lectures) and AI for Embedded Systems created from scratch. Supervised or technically directed 25 BSc and MSc final projects since 2021.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card spotlight-card">
+              <div class="timeline-meta">
+                <span class="mono-kicker">2023 – PRESENT</span>
+                <span class="timeline-loc">FEUP · University of Porto</span>
+              </div>
+              <h3>PhD in Informatics Engineering (Final Stage, Thesis Under Review)</h3>
+              <p>Research on safe and constrained deep multi-agent reinforcement learning, sequential credit assignment and realistic benchmarks for energy flexibility scheduling. Awarded a national FCT Doctoral Fellowship ranked 4th in the Computer Science and Informatics panel.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card spotlight-card">
+              <div class="timeline-meta">
+                <span class="mono-kicker">2018 – 2023</span>
+                <span class="timeline-loc">ISEP · Polytechnic of Porto</span>
+              </div>
+              <h3>MSc in Artificial Intelligence Engineering &amp; BSc in Informatics Engineering</h3>
+              <p>Graduated with 17/20 average and Diploma of Merit in both degrees, scoring 20/20 on the MSc dissertation in multi-agent RL for EV charging and 20/20 on the BSc final project in smart-grid energy management.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-panel spotlight-card reveal">
+          <div class="stack-col">
+            <p class="mono-kicker">RL, ML &amp; OPTIMISATION</p>
+            <div class="tag-cloud">
+              <span>Python 3.11+</span><span>PyTorch</span><span>Multi-Agent RL (TI-MARL)</span><span>Gymnasium</span><span>PettingZoo</span><span>MPC / MILP</span><span>Causal Evaluation</span><span>Time-Series Forecasting</span><span>ONNX Runtime</span><span>PyArrow / Parquet</span>
+            </div>
+          </div>
+          <div class="stack-col">
+            <p class="mono-kicker">SYSTEMS, COMPUTE &amp; ENGINEERING</p>
+            <div class="tag-cloud">
+              <span>async FastAPI</span><span>Pydantic v2</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Docker (x86 / ARM64)</span><span>Kubernetes (Jetson)</span><span>EuroHPC SLURM</span><span>MLflow</span><span>MCP Servers</span><span>AWS (EC2, S3)</span><span>TypeScript / React</span><span>pytest / mypy / ruff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-cta" id="contact">
+      <div class="container">
+        <div class="cta-box spotlight-card reveal">
+          <p class="chapter-tag">GET IN TOUCH</p>
+          <h2>Building applied AI, RL or energy systems in production?</h2>
+          <p class="cta-sub">Based in Porto (UTC+0, EU citizen), open to remote European and international roles or high-impact engineering teams in Portugal. Direct contact details are inside the CV PDF and on LinkedIn.</p>
+          <div class="cta-actions">
+            <a href="./CV_Tiago_Fonseca.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+              <span>Download CV (PDF)</span>
+            </a>
+            <a href="https://www.linkedin.com/in/tiago-calof/" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span>Message on LinkedIn</span>
+            </a>
+            <a href="https://github.com/calofonseca" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span>Explore GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow">2026</span> Tiago Fonseca · Porto, Portugal</span>
+      <span class="footer-hint">Built with vanilla HTML, CSS and Canvas JS · Press <kbd>J</kbd> / <kbd>K</kbd> to step through chapters</span>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
