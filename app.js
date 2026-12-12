@@ -199,7 +199,7 @@
      5. Project Category Filters
   ------------------------------------------------------------- */
   const filterChips = [...document.querySelectorAll(".filter-chip")];
-  const workCards = [...document.querySelectorAll(".work-grid .card")];
+  const workCards = [...document.querySelectorAll(".work-list .work-row")];
 
   filterChips.forEach((btn) => {
     btn.addEventListener("click", () => {

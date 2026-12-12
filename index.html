@@ -22,7 +22,7 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=20261212c" />
+  <link rel="stylesheet" href="./styles.css?v=20261212d" />
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -49,13 +49,13 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO: Hello on left, KPI icons grid on right, horizontal CLI below -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="hello-header">
             <div class="hello-avatar-wrap">
-              <img src="./assets/tiago-fonseca.jpg" alt="Tiago Fonseca" class="hello-avatar" width="76" height="76" />
+              <img src="./assets/tiago-fonseca.jpg" alt="Tiago Fonseca" class="hello-avatar" width="78" height="78" />
               <span class="wave-badge" aria-hidden="true" title="Hello">👋</span>
             </div>
             <div>
@@ -76,23 +76,79 @@
           </div>
         </div>
 
-        <div class="hero-side reveal" data-delay="90">
-          <div class="terminal-card" aria-label="Interactive command line profile">
-            <div class="terminal-bar">
+        <div class="kpi-panel reveal" data-delay="80" aria-label="Key highlights">
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            </span>
+            <div>
+              <strong>~6 years</strong>
+              <span>Applied AI, RL &amp; ML systems</span>
+            </div>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+              <strong>Up to 7 people</strong>
+              <span>Researchers &amp; engineers led</span>
+            </div>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <div>
+              <strong>25 theses</strong>
+              <span>BSc &amp; MSc supervised</span>
+            </div>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <div>
+              <strong>325 students</strong>
+              <span>Taught across 13 classes</span>
+            </div>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <div>
+              <strong>666★ · 20k+</strong>
+              <span>CityLearn &amp; 6m PyPI</span>
+            </div>
+          </article>
+
+          <article class="kpi-tile">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+            </span>
+            <div>
+              <strong>19 papers</strong>
+              <span>287 citations · PhD FEUP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL INTERACTIVE COMMAND LINE -->
+      <div class="container">
+        <div class="terminal-wide reveal" data-delay="130" aria-label="Interactive command line profile">
+          <div class="terminal-bar">
+            <div class="terminal-bar-left">
               <div class="terminal-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
               <span class="terminal-title">tiago@porto ~</span>
-              <span class="terminal-spacer" aria-hidden="true"></span>
             </div>
-
-            <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
-
-            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
-              <label for="terminalInput" class="sr-only">Run a command</label>
-              <span class="prompt-glyph" aria-hidden="true">$</span>
-              <input id="terminalInput" type="text" placeholder="type help, whoami, work, stack, papers, cv..." spellcheck="false" />
-            </form>
 
             <div class="terminal-chips" aria-label="Quick commands">
               <button type="button" class="cmd-chip is-active" data-cmd="whoami">whoami</button>
@@ -102,124 +158,162 @@
               <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="container">
-        <div class="facts-strip reveal" data-delay="140">
-          <div class="fact-item">
-            <strong>~6 years</strong>
-            <span>Applied AI, RL &amp; ML systems</span>
-          </div>
-          <div class="fact-item">
-            <strong>Up to 7</strong>
-            <span>Researchers &amp; engineers led</span>
-          </div>
-          <div class="fact-item">
-            <strong>25 theses</strong>
-            <span>Supervised · 325 students taught</span>
-          </div>
-          <div class="fact-item">
-            <strong>666★</strong>
-            <span>CityLearn · 20k+ PyPI / 6m</span>
-          </div>
-          <div class="fact-item">
-            <strong>19 papers</strong>
-            <span>287 citations · Google Scholar</span>
-          </div>
+          <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
+
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+            <label for="terminalInput" class="sr-only">Run a command</label>
+            <span class="prompt-glyph" aria-hidden="true">$</span>
+            <input id="terminalInput" type="text" placeholder="type help, whoami, work, stack, papers, cv, theme..." spellcheck="false" />
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED WORK -->
+    <!-- SELECTED WORK (Clean scannable horizontal rows) -->
     <section class="section" id="work">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Selected Work</p>
-          <h2>Algorithms, infrastructure and production software.</h2>
-          <p class="section-sub">A mix of open-source frameworks, compute orchestration, full-stack tooling and live industrial deployments across applied RL and optimisation.</p>
+        <div class="section-head-row reveal">
+          <div class="section-head">
+            <p class="eyebrow">Selected Work</p>
+            <h2>Algorithms, infrastructure and production software.</h2>
+          </div>
+
+          <div class="filter-row" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+            <button type="button" class="filter-chip" data-filter="mlops">MLOps &amp; Infra</button>
+            <button type="button" class="filter-chip" data-filter="rl">RL &amp; Optimisation</button>
+            <button type="button" class="filter-chip" data-filter="product">Software &amp; Production</button>
+          </div>
         </div>
 
-        <div class="filter-row reveal" data-delay="60" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
-          <button type="button" class="filter-chip" data-filter="mlops">MLOps &amp; Infra</button>
-          <button type="button" class="filter-chip" data-filter="rl">RL &amp; Optimisation</button>
-          <button type="button" class="filter-chip" data-filter="product">Software &amp; Production</button>
-        </div>
-
-        <div class="work-grid">
-          <article class="card reveal" data-tags="mlops product">
-            <div class="card-meta">
-              <span class="tag">MLOps &amp; Compute</span>
-              <span class="role">Creator</span>
+        <div class="work-list">
+          <article class="work-row reveal" data-tags="mlops product">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><line x1="8" y1="7" x2="8.01" y2="7"/><line x1="8" y1="17" x2="8.01" y2="17"/></svg>
+              </span>
+              <div>
+                <h3>Batuta</h3>
+                <span class="work-role">Creator · Compute Orchestration</span>
+              </div>
             </div>
-            <h3>Batuta</h3>
-            <p>Async Python, FastAPI, PostgreSQL, web console and MCP server orchestrating containerised PyTorch training and evaluation jobs across local servers, NVIDIA Blackwell GPUs, a Jetson Kubernetes cluster and Portugal's EuroHPC Deucalion supercomputer (SLURM), tracked in MLflow.</p>
-            <div class="card-links">
+            <div class="work-body">
+              <p>Async Python, FastAPI, PostgreSQL, web console and MCP server scheduling containerised PyTorch jobs across local servers, NVIDIA Blackwell GPUs, Jetson Kubernetes and Portugal's EuroHPC Deucalion supercomputer.</p>
+              <div class="work-tags">
+                <span>FastAPI &amp; PostgreSQL</span><span>MCP Server</span><span>K8s &amp; EuroHPC SLURM</span><span>MLflow</span>
+              </div>
+            </div>
+            <div class="work-links">
               <a href="https://github.com/Soft-CPS-Research-Group/batuta" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://soft-cps-research-group.github.io/batuta/" target="_blank" rel="noopener">Docs →</a>
             </div>
           </article>
 
-          <article class="card reveal" data-tags="rl product">
-            <div class="card-meta">
-              <span class="tag">Open Source · LF Energy</span>
-              <span class="role">Lead Maintainer</span>
+          <article class="work-row reveal" data-tags="rl product">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+              </span>
+              <div>
+                <h3>CityLearn</h3>
+                <span class="work-role">Lead Maintainer · LF Energy</span>
+              </div>
             </div>
-            <h3>CityLearn</h3>
-            <p>MIT-licensed Python Gymnasium simulation and RL benchmark suite hosted by Linux Foundation Energy (666 GitHub stars, 229 forks, 20,000+ six-month PyPI downloads). Authored EVLearn and led v3 across 21+ releases with PyArrow/Parquet loaders, strict non-leakage causality and 1,654 pytest checks.</p>
-            <div class="card-links">
+            <div class="work-body">
+              <p>Open-source Python Gymnasium simulation and RL benchmark hosted by Linux Foundation Energy. Authored EVLearn and led v3 across 21+ releases with PyArrow/Parquet loaders, strict non-leakage causality and 1,654 pytest checks.</p>
+              <div class="work-tags">
+                <span>666 stars · 229 forks</span><span>20k+ PyPI / 6m</span><span>710+ commits</span><span>1,654 tests</span>
+              </div>
+            </div>
+            <div class="work-links">
               <a href="https://github.com/citylearn-project/CityLearn" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://arxiv.org/abs/2609.21570" target="_blank" rel="noopener">v3 Paper →</a>
             </div>
           </article>
 
-          <article class="card reveal" data-tags="rl">
-            <div class="card-meta">
-              <span class="tag">PyTorch · MILP · ONNX</span>
-              <span class="role">Lead Author</span>
+          <article class="work-row reveal" data-tags="rl">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div>
+                <h3>Algorithms</h3>
+                <span class="work-role">Lead Author · PyTorch &amp; MILP</span>
+              </div>
             </div>
-            <h3>Algorithms</h3>
-            <p>Training, benchmarking and ONNX export suite for multi-agent control (390+ commits and 50+ pull requests in the past year). Implements entity-token attention TI-MARL with zero-shot transfer across changing asset sets, MADDPG, MATD3, Transformer policies and weekly MILP oracles.</p>
-            <div class="card-links">
+            <div class="work-body">
+              <p>Training, benchmarking and ONNX export suite for multi-agent control, implementing entity-token attention TI-MARL with zero-shot transfer across changing asset configurations, MADDPG, MATD3, Transformer policies and weekly MILP oracles.</p>
+              <div class="work-tags">
+                <span>390+ commits / yr</span><span>50+ PRs / yr</span><span>TI-MARL &amp; MILP</span><span>ONNX export</span>
+              </div>
+            </div>
+            <div class="work-links">
               <a href="https://github.com/Soft-CPS-Research-Group/Algorithms" target="_blank" rel="noopener">GitHub →</a>
             </div>
           </article>
 
-          <article class="card reveal" data-tags="product">
-            <div class="card-meta">
-              <span class="tag">React 18 · TypeScript</span>
-              <span class="role">Lead Author</span>
+          <article class="work-row reveal" data-tags="product">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </span>
+              <div>
+                <h3>energAIze UI</h3>
+                <span class="work-role">Lead Author · Apache-2.0</span>
+              </div>
             </div>
-            <h3>energAIze UI</h3>
-            <p>Apache-2.0 web operations console designed for real-world deployment monitoring, forecasting pipelines, KPI inspection and AI training workspaces, maintained across 320+ commits in the past year.</p>
-            <div class="card-links">
+            <div class="work-body">
+              <p>React 18 and TypeScript web operations console built for real-world deployment monitoring, forecasting pipelines, KPI inspection and AI training workspaces.</p>
+              <div class="work-tags">
+                <span>React 18</span><span>TypeScript</span><span>320+ commits / yr</span>
+              </div>
+            </div>
+            <div class="work-links">
               <a href="https://github.com/Soft-CPS-Research-Group/energaize_ui" target="_blank" rel="noopener">GitHub →</a>
             </div>
           </article>
 
-          <article class="card reveal" data-tags="rl mlops product">
-            <div class="card-meta">
-              <span class="tag">ONNX Runtime · Safety</span>
-              <span class="role">Technical Lead</span>
+          <article class="work-row reveal" data-tags="rl mlops product">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <h3>Inference &amp; Fail-Safe</h3>
+                <span class="work-role">Technical Lead · ML Serving</span>
+              </div>
             </div>
-            <h3>Inference &amp; Fail-Safe Services</h3>
-            <p>Production ONNX Runtime inference API paired with deterministic pre-dispatch safety checks and rule-based fallback logic that verifies hard operational constraints before actions reach live equipment.</p>
-            <div class="card-links">
-              <a href="https://github.com/Soft-CPS-Research-Group/energAIze_inference" target="_blank" rel="noopener">Inference API →</a>
+            <div class="work-body">
+              <p>Production ONNX Runtime inference API paired with deterministic pre-dispatch safety checks and rule-based fallback logic that verifies operational constraints before actions reach live equipment.</p>
+              <div class="work-tags">
+                <span>ONNX Runtime</span><span>FastAPI &amp; Docker</span><span>Pre-Dispatch Safety</span>
+              </div>
+            </div>
+            <div class="work-links">
+              <a href="https://github.com/Soft-CPS-Research-Group/energAIze_inference" target="_blank" rel="noopener">Inference →</a>
               <a href="https://github.com/Soft-CPS-Research-Group/energAIze_fail_safe" target="_blank" rel="noopener">Fail-Safe →</a>
             </div>
           </article>
 
-          <article class="card card-subtle reveal" data-tags="mlops product">
-            <div class="card-meta">
-              <span class="tag">35+ Private Repositories</span>
-              <span class="role">Technical Lead</span>
+          <article class="work-row work-row-private reveal" data-tags="mlops product">
+            <div class="work-id">
+              <span class="work-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <div>
+                <h3>Production Platform</h3>
+                <span class="work-role">Technical Lead · 35+ Private Repos</span>
+              </div>
             </div>
-            <h3>Production Platform &amp; Live Deployments</h3>
-            <p>Six Dockerised async FastAPI and PostgreSQL microservices, four RabbitMQ brokers and 27 live telemetry collectors powering industrial and residential RL deployments (980+ private contributions in the past year). Delivered a 12.8% average monthly electricity cost cut and 7% renewable energy gain in OPEVA, and scaled TI-MARL across 37 live homes in DEMFLEX.</p>
-            <div class="card-links">
-              <span class="muted-note">Private industrial and research repositories</span>
+            <div class="work-body">
+              <p>Six Dockerised async FastAPI and PostgreSQL microservices, four RabbitMQ brokers and 27 live telemetry collectors powering industrial and residential RL rollouts (OPEVA -12.8% average monthly electricity cost and +7% renewable energy use; DEMFLEX across 37 live homes).</p>
+              <div class="work-tags">
+                <span>980+ private contribs / yr</span><span>6 microservices</span><span>4 RabbitMQ brokers</span><span>27 collectors</span>
+              </div>
+            </div>
+            <div class="work-links">
+              <span class="muted-note">Private repos</span>
             </div>
           </article>
         </div>
@@ -373,6 +467,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261212b" defer></script>
+  <script src="./app.js?v=20261212d" defer></script>
 </body>
 </html>
