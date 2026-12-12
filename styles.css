@@ -280,12 +280,12 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .hero-photo-day {
-  background-image: url("./assets/porto-day.jpg");
+  background-image: url("./assets/porto-day.jpg?v=20261212h");
   opacity: 1;
 }
 
 .hero-photo-night {
-  background-image: url("./assets/porto-night.jpg");
+  background-image: url("./assets/porto-night.jpg?v=20261212h");
   opacity: 0;
 }
 
