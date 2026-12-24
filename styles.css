@@ -358,7 +358,7 @@ html[data-theme="dark"] .hero-scrim {
 }
 
 .hero-content {
-  max-width: 670px;
+  max-width: 760px;
 }
 
 .hello-header {
@@ -916,6 +916,31 @@ html[data-theme="dark"] .work-media img {
 
 .tl-card .tl-p-second {
   margin-top: 8px;
+}
+
+.tl-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.tl-pillar {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  line-height: 1.48;
+}
+
+.tl-pillar-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand);
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
 }
 
 /* SCREEN 5: EDUCATION & TRAINING (CLEAN EDITORIAL ROWS, ZERO BOX CLUTTER) */
@@ -1549,6 +1574,18 @@ html[data-theme="dark"] .chat-float:hover .chat-bubble {
   .tl-card p {
     font-size: 0.83rem;
     line-height: 1.48;
+  }
+
+  .tl-pillars {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+
+  .tl-pillar {
+    font-size: 0.81rem;
+    line-height: 1.45;
   }
 
   /* Mobile Education: airy compact editorial rows */
